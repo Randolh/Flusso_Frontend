@@ -1,22 +1,37 @@
 import { routes } from './routes.js';
 import { router } from './core/router.js';
-import { initAuth } from './core/auth.js';
+import { initAuth, isAuthenticated } from './core/auth.js';
+import { fetchCurrentUser } from './services/authService.js';
 import { initTheme } from './core/theme.js';
 import { initToast } from './components/ui/Toast.js';
 import { CONFIG } from './config.js';
 
-const initApp = () => {
+const syncSessionUser = async () => {
+    if (!CONFIG.MOCK_AUTH && isAuthenticated()) {
+        try {
+            await fetchCurrentUser();
+        } catch {
+            // Si el token expiró o fue rechazado (401), apiRequest gestiona el logout
+        }
+    }
+};
+
+const initApp = async () => {
     document.title = CONFIG.APP_NAME;
 
     initTheme();
     initToast();
     initAuth({
-        onSessionChange: () => {
+        onSessionChange: async () => {
+            await syncSessionUser();
             router.reload();
         }
     });
 
+    await syncSessionUser();
     router.init(routes, document.getElementById('app'));
+
+    window.addEventListener('hashchange', syncSessionUser);
 };
 
 document.addEventListener('DOMContentLoaded', initApp);

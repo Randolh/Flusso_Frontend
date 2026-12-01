@@ -13,11 +13,11 @@ export default {
                 brand: CONFIG.APP_NAME,
                 items: [
                     { path: '/dashboard',              label: 'Dashboard',              icon: 'fa-solid fa-house' },
-                    { path: '/dashboard/users/create', label: 'Crear usuarios',         icon: 'fa-solid fa-user-plus',   roles: ['admin'] },
-                    { path: '/dashboard/roles',        label: 'Cambiar roles',          icon: 'fa-solid fa-user-shield', roles: ['admin'] },
-                    { path: '/dashboard/analytics',    label: 'Estadisticas avanzadas', icon: 'fa-solid fa-chart-line',  roles: ['admin'] },
-                    { path: '/dashboard/profile',      label: 'Perfil',                 icon: 'fa-solid fa-user',        roles: ['user'] },
-                    { path: '/dashboard/my-tickets',   label: 'Mis tickets',            icon: 'fa-solid fa-ticket',      roles: ['user'] }
+                    { path: '/dashboard/users/create', label: 'Crear usuarios',         icon: 'fa-solid fa-user-plus',   roles: ['ADMIN'] },
+                    { path: '/dashboard/roles',        label: 'Cambiar roles',          icon: 'fa-solid fa-user-shield', roles: ['ADMIN'] },
+                    { path: '/dashboard/analytics',    label: 'Estadisticas avanzadas', icon: 'fa-solid fa-chart-line',  roles: ['ADMIN'] },
+                    { path: '/dashboard/profile',      label: 'Perfil',                 icon: 'fa-solid fa-user',        roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
+                    { path: '/dashboard/my-tickets',   label: 'Mis tickets',            icon: 'fa-solid fa-ticket',      roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
                 ]
             }),
             topbar: TopBar({ title: 'Dashboard', showToggleBtn: true, showThemeToggle: true }),

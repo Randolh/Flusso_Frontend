@@ -14,11 +14,11 @@ export const routes = [
         requiresAuth: true,
         children: [
             { path: '',             component: Dashboard },
-            { path: 'users/create', component: Dashboard, roles: ['admin'] },
-            { path: 'roles',        component: Dashboard, roles: ['admin'] },
-            { path: 'analytics',    component: Dashboard, roles: ['admin'] },
-            { path: 'profile',      component: Dashboard, roles: ['user'] },
-            { path: 'my-tickets',   component: Dashboard, roles: ['user'] }
+            { path: 'users/create', component: Dashboard, roles: ['ADMIN'] },
+            { path: 'roles',        component: Dashboard, roles: ['ADMIN'] },
+            { path: 'analytics',    component: Dashboard, roles: ['ADMIN'] },
+            { path: 'profile',      component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
+            { path: 'my-tickets',   component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
         ]
     },
     { path: '/access-denied', component: AccessDenied, requiresAuth: false },
