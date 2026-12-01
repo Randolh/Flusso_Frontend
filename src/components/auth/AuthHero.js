@@ -3,9 +3,9 @@ import Link from '../ui/Link.js';
 import Icon from '../ui/Icon.js';
 
 const FEATURES = [
-    'Ciclo de vida controlado con historial inmutable',
-    'Seguimiento en tiempo real por rol (USER, TECHNICIAN, ADMIN)',
-    'Sesiones protegidas con JWT y validaciones estrictas'
+    'Historial completo y claro de cada solicitud',
+    'Seguimiento en tiempo real para usuarios, técnicos y administradores',
+    'Acceso seguro para proteger tu cuenta en todo momento'
 ];
 
 export default function AuthHero() {
