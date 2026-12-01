@@ -2,6 +2,8 @@ import { CONFIG } from '../config.js';
 import { getLocal, setLocal, removeLocal } from './storage.js';
 import { emitEvent, onEvent } from './events.js';
 
+let sessionUser = null;
+
 export const getToken = () => getLocal(CONFIG.TOKEN_KEY);
 
 export const setToken = (token) => {
@@ -9,7 +11,19 @@ export const setToken = (token) => {
 };
 
 export const removeToken = () => {
+    sessionUser = null;
     removeLocal(CONFIG.TOKEN_KEY);
+};
+
+export const setSessionUser = (user) => {
+    if (!user) {
+        sessionUser = null;
+        return;
+    }
+    sessionUser = {
+        ...user,
+        role: (user.role || user.rol || '').toUpperCase()
+    };
 };
 
 /**
@@ -35,6 +49,8 @@ export const parseJwt = (token) => {
 
 export const getCurrentUser = () => {
     const token = getToken();
+    if (!token) return null;
+    if (sessionUser) return sessionUser;
     return parseJwt(token);
 };
 
@@ -59,10 +75,13 @@ export const hasRole = (allowedRoles = []) => {
     const user = getCurrentUser();
     if (!user) return false;
 
+    const normalizedAllowed = allowedRoles.map((r) => String(r).toUpperCase());
+
     if (Array.isArray(user.roles)) {
-        return allowedRoles.some((role) => user.roles.includes(role));
+        return user.roles.some((role) => normalizedAllowed.includes(String(role).toUpperCase()));
     }
-    return allowedRoles.includes(user.role);
+    const userRole = String(user.role || user.rol || '').toUpperCase();
+    return normalizedAllowed.includes(userRole);
 };
 
 export const logout = (redirectPath = '/') => {
