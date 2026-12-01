@@ -20,6 +20,6 @@ export const CONFIG = {
     // Cambiar a true solo para pruebas locales sin backend
     MOCK_AUTH: false,
 
-    // Sistema global de notificaciones Toast (desactivado por defecto).
-    ENABLE_TOAST: false
+    // Sistema global de notificaciones Toast
+    ENABLE_TOAST: true
 };

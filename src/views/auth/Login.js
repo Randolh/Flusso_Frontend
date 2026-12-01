@@ -1,124 +1,126 @@
-import { loadStyle, qs } from '../../core/dom.js';
+import { loadStyle, qs, qsa } from '../../core/dom.js';
 import { CONFIG } from '../../config.js';
 import { isEmail, minLength } from '../../core/validators.js';
-import { login } from '../../services/authService.js';
+import { emitEvent } from '../../core/events.js';
+import { login, register } from '../../services/authService.js';
 import { router } from '../../core/router.js';
 import PublicLayout from '../../layouts/PublicLayout.js';
-import AuthCardLayout from '../../components/containers/AuthCardLayout.js';
+import AuthHero from '../../components/auth/AuthHero.js';
+import LoginForm from '../../components/auth/LoginForm.js';
+import RegisterForm from '../../components/auth/RegisterForm.js';
 
 loadStyle(new URL('./Login.css', import.meta.url).href);
 
+function buildAuthTabs() {
+    const tabs = document.createElement('div');
+    tabs.className = 'auth-tabs';
+    tabs.setAttribute('role', 'tablist');
+    tabs.setAttribute('aria-label', 'Modo de autenticación');
+
+    const items = [
+        { mode: 'login', label: 'Iniciar Sesión', active: true },
+        { mode: 'register', label: 'Registro', active: false }
+    ];
+
+    items.forEach(({ mode, label, active }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active ? 'auth-tab is-active' : 'auth-tab';
+        btn.textContent = label;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', String(active));
+        btn.dataset.tab = mode;
+        tabs.appendChild(btn);
+    });
+
+    return tabs;
+}
+
 export default {
     render() {
-        const form = document.createElement('form');
-        form.id = 'loginForm';
-        form.className = 'login-form';
-        form.noValidate = true;
+        const page = document.createElement('div');
+        page.className = 'auth-page';
 
-        const errorBox = document.createElement('div');
-        errorBox.id = 'loginError';
-        errorBox.className = 'login-error';
-        errorBox.hidden = true;
-        form.appendChild(errorBox);
+        const container = document.createElement('div');
+        container.className = 'auth-container';
 
-        // Campo correo
-        const emailField = document.createElement('div');
-        emailField.className = 'login-field';
+        const card = document.createElement('section');
+        card.className = 'auth-split-card';
+        card.setAttribute('aria-label', `Acceso a la plataforma ${CONFIG.APP_NAME}`);
 
-        const emailLabel = document.createElement('label');
-        emailLabel.htmlFor = 'loginEmail';
-        emailLabel.textContent = 'Correo electronico';
+        const panel = document.createElement('div');
+        panel.className = 'auth-panel';
 
-        const emailInput = document.createElement('input');
-        emailInput.type = 'email';
-        emailInput.id = 'loginEmail';
-        emailInput.className = 'login-input';
-        emailInput.placeholder = 'admin@demo.com';
-        emailInput.required = true;
-        emailInput.autocomplete = 'username';
+        panel.appendChild(buildAuthTabs());
+        panel.appendChild(LoginForm());
+        panel.appendChild(RegisterForm());
 
-        emailField.appendChild(emailLabel);
-        emailField.appendChild(emailInput);
-        form.appendChild(emailField);
+        card.appendChild(AuthHero());
+        card.appendChild(panel);
+        container.appendChild(card);
+        page.appendChild(container);
 
-        // Campo contrasena
-        const passwordField = document.createElement('div');
-        passwordField.className = 'login-field';
-
-        const passwordLabel = document.createElement('label');
-        passwordLabel.htmlFor = 'loginPassword';
-        passwordLabel.textContent = 'Contrasena';
-
-        const passwordInput = document.createElement('input');
-        passwordInput.type = 'password';
-        passwordInput.id = 'loginPassword';
-        passwordInput.className = 'login-input';
-        passwordInput.placeholder = '123456';
-        passwordInput.required = true;
-        passwordInput.autocomplete = 'current-password';
-
-        passwordField.appendChild(passwordLabel);
-        passwordField.appendChild(passwordInput);
-        form.appendChild(passwordField);
-
-        // Boton enviar
-        const submitBtn = document.createElement('button');
-        submitBtn.type = 'submit';
-        submitBtn.id = 'loginSubmit';
-        submitBtn.className = 'btn btn-primary login-submit';
-        submitBtn.textContent = 'Entrar';
-        form.appendChild(submitBtn);
-
-        const content = [form];
-
-        if (CONFIG.MOCK_AUTH) {
-            const hint = document.createElement('p');
-            hint.className = 'login-hint';
-            hint.textContent = 'Demo (pass 123456): admin@demo.com o user@demo.com';
-            content.push(hint);
-        }
-
-        return PublicLayout({
-            content: AuthCardLayout({
-                title: CONFIG.APP_NAME,
-                subtitle: 'Inicia sesion para continuar',
-                content
-            })
-        });
+        return PublicLayout({ content: page });
     },
 
     mount(container, params, signal) {
-        const form = qs('#loginForm', container);
-        const emailInput = qs('#loginEmail', container);
-        const passwordInput = qs('#loginPassword', container);
-        const errorBox = qs('#loginError', container);
-        const submitBtn = qs('#loginSubmit', container);
+        const tabs = qsa('.auth-tab', container);
+        const switchBtns = qsa('[data-switch]', container);
 
-        const showError = (msg) => {
-            errorBox.textContent = msg;
-            errorBox.hidden = false;
+        const loginForm = qs('#form-login', container);
+        const loginEmail = qs('#login-email', container);
+        const loginPassword = qs('#login-password', container);
+        const loginSubmit = qs('#login-submit', container);
+
+        const regForm = qs('#form-register', container);
+        const regName = qs('#reg-name', container);
+        const regEmail = qs('#reg-email', container);
+        const regPassword = qs('#reg-password', container);
+        const regSubmit = qs('#reg-submit', container);
+
+        const showFeedback = (message, type = 'error') => {
+            emitEvent('toast:show', { message, type });
         };
 
-        form.addEventListener(
+        const setMode = (mode) => {
+            const isLogin = mode === 'login';
+            loginForm.hidden = !isLogin;
+            regForm.hidden = isLogin;
+
+            tabs.forEach((tab) => {
+                const active = tab.dataset.tab === mode;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', String(active));
+            });
+        };
+
+        tabs.forEach((tab) => {
+            tab.addEventListener('click', () => setMode(tab.dataset.tab), { signal });
+        });
+
+        switchBtns.forEach((btn) => {
+            btn.addEventListener('click', () => setMode(btn.dataset.switch), { signal });
+        });
+
+        loginForm.addEventListener(
             'submit',
             async (e) => {
                 e.preventDefault();
-                errorBox.hidden = true;
 
-                const email = emailInput.value.trim();
-                const password = passwordInput.value;
+                const email = loginEmail.value.trim();
+                const password = loginPassword.value;
 
                 if (!isEmail(email)) {
-                    showError('Ingresa un correo electronico valido.');
+                    showFeedback('Ingresa un correo electrónico válido.');
                     return;
                 }
                 if (!minLength(password, 4)) {
-                    showError('La contrasena debe tener al menos 4 caracteres.');
+                    showFeedback('La contraseña debe tener al menos 4 caracteres.');
                     return;
                 }
 
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Ingresando...';
+                loginSubmit.disabled = true;
+                loginSubmit.querySelector('span').textContent = 'Ingresando...';
 
                 try {
                     await login(email, password);
@@ -126,10 +128,52 @@ export default {
                         params.next && params.next !== '/' ? params.next : CONFIG.DEFAULT_AUTH_ROUTE;
                     router.navigate(nextUrl);
                 } catch (err) {
-                    showError(err.message || 'No se pudo iniciar sesion.');
+                    showFeedback(err.message || 'No se pudo iniciar sesión.');
                 } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Entrar';
+                    loginSubmit.disabled = false;
+                    loginSubmit.querySelector('span').textContent = 'Iniciar Sesión';
+                }
+            },
+            { signal }
+        );
+
+        regForm.addEventListener(
+            'submit',
+            async (e) => {
+                e.preventDefault();
+
+                const nombre = regName.value.trim();
+                const email = regEmail.value.trim();
+                const password = regPassword.value;
+
+                if (!minLength(nombre, 3)) {
+                    showFeedback('El nombre debe tener al menos 3 caracteres.');
+                    return;
+                }
+                if (!isEmail(email)) {
+                    showFeedback('Ingresa un correo electrónico válido.');
+                    return;
+                }
+                if (!minLength(password, 8)) {
+                    showFeedback('La contraseña debe tener al menos 8 caracteres.');
+                    return;
+                }
+
+                regSubmit.disabled = true;
+                regSubmit.querySelector('span').textContent = 'Creando cuenta...';
+
+                try {
+                    await register({ nombre, email, password });
+                    regForm.reset();
+                    loginEmail.value = email;
+                    loginPassword.value = '';
+                    setMode('login');
+                    showFeedback('Cuenta creada correctamente. Ya puedes iniciar sesión.', 'success');
+                } catch (err) {
+                    showFeedback(err.message || 'No se pudo completar el registro.');
+                } finally {
+                    regSubmit.disabled = false;
+                    regSubmit.querySelector('span').textContent = 'Crear Cuenta';
                 }
             },
             { signal }
