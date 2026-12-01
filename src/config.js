@@ -1,7 +1,16 @@
+const hostname = window.location.hostname;
+
+const isPrivateIp =
+    /^192\.168\.\d{1,3}\.\d{1,3}$/.test(hostname) ||
+    /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(hostname) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(hostname);
+
 const isLocal =
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1' ||
-    window.location.hostname === '0.0.0.0';
+    hostname === 'localhost' ||
+    hostname === '127.0.0.1' ||
+    hostname === '0.0.0.0' ||
+    hostname.endsWith('.local') ||
+    isPrivateIp;
 
 /**
  * Configuracion central de la aplicacion.
@@ -10,7 +19,7 @@ const isLocal =
 export const CONFIG = {
     APP_NAME: 'Flusso',
     API_BASE_URL: isLocal
-        ? 'http://localhost:8080/api'
+        ? `http://${hostname}:8080/api`
         : 'https://api.tudominio.com/api',
     STORAGE_PREFIX: 'flusso_',
     TOKEN_KEY: 'auth_token',
