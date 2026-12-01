@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Gestión de Tickets</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/tickets.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Wireframe 3:</strong> Gestión de Tickets (GET /api/tickets con búsqueda, filtros, paginación y POST /api/tickets)</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegación principal">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true">F</span>
+                <span>Flusso</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+                <a class="sidebar-link is-active" href="tickets.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Mis Tickets</a>
+                <a class="sidebar-link" href="#nuevo" id="nav-new-ticket">Nuevo Ticket</a>
+                <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="btn sidebar-logout" href="auth.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1>Mis Tickets</h1>
+                    <p class="topbar-subtitle">Consulta, filtra y da seguimiento a tus incidencias tecnológicas.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button type="button" class="btn btn-primary" id="btn-open-modal">
+                        + Nuevo Ticket
+                    </button>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="card filters-card" aria-label="Búsqueda y filtros de tickets">
+                    <form class="filters-bar">
+                        <div class="form-group">
+                            <label class="form-label" for="search-ticket">Buscar</label>
+                            <input
+                                id="search-ticket"
+                                type="search"
+                                class="form-control"
+                                placeholder="Buscar por ID o título..."
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="filter-status">Estado</label>
+                            <select id="filter-status" class="form-control">
+                                <option value="">Todos</option>
+                                <option value="ABIERTA">ABIERTA</option>
+                                <option value="ASIGNADA">ASIGNADA</option>
+                                <option value="EN_PROCESO">EN_PROCESO</option>
+                                <option value="RESUELTA">RESUELTA</option>
+                                <option value="CERRADA">CERRADA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="filter-priority">Prioridad</label>
+                            <select id="filter-priority" class="form-control">
+                                <option value="">Todas</option>
+                                <option value="BAJA">BAJA</option>
+                                <option value="MEDIA">MEDIA</option>
+                                <option value="ALTA">ALTA</option>
+                                <option value="CRITICA">CRITICA</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="filter-category">Categoría</label>
+                            <select id="filter-category" class="form-control">
+                                <option value="">Todas</option>
+                                <option value="HARDWARE">HARDWARE</option>
+                                <option value="SOFTWARE">SOFTWARE</option>
+                                <option value="REDES">REDES</option>
+                                <option value="ACCESOS">ACCESOS</option>
+                                <option value="OTROS">OTROS</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="filter-sort">Ordenar</label>
+                            <select id="filter-sort" class="form-control">
+                                <option value="createdAt,desc">Más recientes</option>
+                                <option value="createdAt,asc">Más antiguos</option>
+                                <option value="priority,desc">Prioridad</option>
+                            </select>
+                        </div>
+
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </form>
+                </section>
+
+                <section class="card" aria-label="Listado de tickets">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Título</th>
+                                    <th>Categoría</th>
+                                    <th>Prioridad</th>
+                                    <th>Estado</th>
+                                    <th>Creación</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ticket-id">#TK-1042</td>
+                                    <td>Problema de acceso al sistema</td>
+                                    <td>ACCESOS</td>
+                                    <td><span class="badge badge-alta">ALTA</span></td>
+                                    <td><span class="badge badge-en-proceso">EN_PROCESO</span></td>
+                                    <td>28 nov 2026</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="ticket-detail.html" class="icon-btn" aria-label="Ver detalle del ticket #TK-1042" title="Ver detalle"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ticket-id">#TK-1039</td>
+                                    <td>Error al generar reporte mensual</td>
+                                    <td>SOFTWARE</td>
+                                    <td><span class="badge badge-media">MEDIA</span></td>
+                                    <td><span class="badge badge-asignada">ASIGNADA</span></td>
+                                    <td>27 nov 2026</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="ticket-detail.html" class="icon-btn" aria-label="Ver detalle del ticket #TK-1039" title="Ver detalle"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ticket-id">#TK-1035</td>
+                                    <td>Solicitud de acceso a VPN corporativa</td>
+                                    <td>REDES</td>
+                                    <td><span class="badge badge-baja">BAJA</span></td>
+                                    <td><span class="badge badge-resuelta">RESUELTA</span></td>
+                                    <td>25 nov 2026</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="ticket-detail.html" class="icon-btn" aria-label="Ver detalle del ticket #TK-1035" title="Ver detalle"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ticket-id">#TK-1032</td>
+                                    <td>Falla en teclado de laptop asignada</td>
+                                    <td>HARDWARE</td>
+                                    <td><span class="badge badge-critica">CRITICA</span></td>
+                                    <td><span class="badge badge-abierta">ABIERTA</span></td>
+                                    <td>24 nov 2026</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="ticket-detail.html" class="icon-btn" aria-label="Ver detalle del ticket #TK-1032" title="Ver detalle"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                                            <button type="button" class="icon-btn" aria-label="Editar ticket #TK-1032" title="Editar (solo ABIERTA sin asignar)"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="ticket-id">#TK-1028</td>
+                                    <td>Actualización de permisos de carpeta</td>
+                                    <td>ACCESOS</td>
+                                    <td><span class="badge badge-media">MEDIA</span></td>
+                                    <td><span class="badge badge-cerrada">CERRADA</span></td>
+                                    <td>20 nov 2026</td>
+                                    <td>
+                                        <div class="action-group">
+                                            <a href="ticket-detail.html" class="icon-btn" aria-label="Ver detalle del ticket #TK-1028" title="Ver detalle"><i class="fa-solid fa-eye" aria-hidden="true"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-bar">
+                        <span class="pagination-info">Mostrando 1–5 de 42 tickets</span>
+                        <nav class="pagination-controls" aria-label="Paginación de tickets">
+                            <button type="button" class="page-btn" aria-label="Página anterior">&lt;</button>
+                            <button type="button" class="page-btn is-active" aria-current="page">1</button>
+                            <button type="button" class="page-btn">2</button>
+                            <button type="button" class="page-btn">3</button>
+                            <span class="pagination-info">...</span>
+                            <button type="button" class="page-btn">9</button>
+                            <button type="button" class="page-btn" aria-label="Página siguiente">&gt;</button>
+                        </nav>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal: Crear Nuevo Ticket (POST /api/tickets) -->
+    <div class="modal-backdrop" id="modal-new-ticket" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Crear Nuevo Ticket</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-close-modal" aria-label="Cerrar modal">✕</button>
+            </div>
+
+            <form class="modal-form" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="ticket-title">
+                        Título de la incidencia <span class="required">*</span>
+                    </label>
+                    <input
+                        id="ticket-title"
+                        type="text"
+                        class="form-control"
+                        placeholder="Ej. No puedo acceder al portal de nómina"
+                        required
+                    >
+                </div>
+
+                <div class="modal-row">
+                    <div class="form-group">
+                        <label class="form-label" for="ticket-category">
+                            Categoría <span class="required">*</span>
+                        </label>
+                        <select id="ticket-category" class="form-control" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="HARDWARE">HARDWARE</option>
+                            <option value="SOFTWARE">SOFTWARE</option>
+                            <option value="REDES">REDES</option>
+                            <option value="ACCESOS">ACCESOS</option>
+                            <option value="OTROS">OTROS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="ticket-priority">
+                            Prioridad <span class="required">*</span>
+                        </label>
+                        <select id="ticket-priority" class="form-control" required>
+                            <option value="">Selecciona una prioridad</option>
+                            <option value="BAJA">BAJA</option>
+                            <option value="MEDIA">MEDIA</option>
+                            <option value="ALTA">ALTA</option>
+                            <option value="CRITICA">CRITICA</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="ticket-description">
+                        Descripción detallada <span class="required">*</span>
+                    </label>
+                    <textarea
+                        id="ticket-description"
+                        rows="4"
+                        class="form-control"
+                        placeholder="Describe el problema, pasos para reproducirlo y mensajes de error..."
+                        required
+                    ></textarea>
+                    <span class="form-hint">El ticket se registrará automáticamente con estado ABIERTA.</span>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Crear Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modal-new-ticket');
+        const openTriggers = [
+            document.getElementById('btn-open-modal'),
+            document.getElementById('nav-new-ticket')
+        ];
+        const closeTriggers = [
+            document.getElementById('btn-close-modal'),
+            document.getElementById('btn-cancel-modal')
+        ];
+
+        openTriggers.forEach((el) => el.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.hidden = false;
+        }));
+
+        closeTriggers.forEach((el) => el.addEventListener('click', () => {
+            modal.hidden = true;
+        }));
+    </script>
+</body>
+</html>

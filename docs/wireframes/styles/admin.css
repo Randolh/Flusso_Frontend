@@ -1,0 +1,52 @@
+/* Estilos específicos para 5. Administración y Bitácora de Auditoría */
+.admin-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.admin-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.audit-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.assign-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 240px;
+}
+
+.tab-panel[hidden] {
+    display: none;
+}
+
+.status-active {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+@media (max-width: 780px) {
+    .admin-filters,
+    .audit-filters {
+        grid-template-columns: 1fr;
+    }
+}

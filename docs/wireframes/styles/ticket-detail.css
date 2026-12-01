@@ -1,0 +1,209 @@
+/* Estilos específicos para 4. Detalle del Ticket */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 14px;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.ticket-header-card {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.ticket-header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ticket-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ticket-title-row h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.ticket-submeta {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+}
+
+.ticket-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 12px;
+    font-size: 0.9rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+/* Línea de tiempo del historial */
+.timeline {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: relative;
+    padding-left: 22px;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: var(--color-border);
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+    border: 2px solid var(--color-surface);
+    box-shadow: 0 0 0 2px var(--color-primary-soft);
+}
+
+.timeline-dot.is-warning {
+    background-color: var(--color-warning);
+}
+
+.timeline-dot.is-info {
+    background-color: var(--color-info);
+}
+
+.timeline-dot.is-danger {
+    background-color: var(--color-danger);
+}
+
+.timeline-desc {
+    font-size: 0.875rem;
+}
+
+.timeline-time {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+/* Comentarios */
+.tab-panel[hidden] {
+    display: none;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.comment-item {
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+}
+
+.comment-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.82rem;
+}
+
+.comment-author {
+    font-weight: 700;
+}
+
+.comment-date {
+    color: var(--color-text-muted);
+}
+
+.comment-body {
+    font-size: 0.875rem;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.comment-form-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (max-width: 960px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .info-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Dashboard (Administrador)</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Wireframe 2b:</strong> Dashboard Administrador (GET /api/reports/summary &amp; /api/reports/advanced)</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegación administrativa">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true">F</span>
+                <span>Flusso</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link is-active" href="dashboard-admin.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+                <a class="sidebar-link" href="tickets.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Tickets</a>
+                <a class="sidebar-link" href="admin.html"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Administración</a>
+                <a class="sidebar-link" href="audit.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Auditoría</a>
+                <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="btn sidebar-logout" href="auth.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1>¡Hola, Admin!</h1>
+                    <p class="topbar-subtitle">Monitorea, gestiona y analiza el soporte tecnológico.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="badge badge-admin">ADMIN</span>
+                    <div class="user-pill">
+                        <span class="avatar">AD</span>
+                        <span>Administrador</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="kpi-grid" aria-label="Indicadores globales">
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-total" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                        <strong class="kpi-value">124</strong>
+                        <span class="kpi-label">Total</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-abierta" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span>
+                        <strong class="kpi-value">18</strong>
+                        <span class="kpi-label">Abiertas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-asignada" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span>
+                        <strong class="kpi-value">20</strong>
+                        <span class="kpi-label">Asignadas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-proceso" aria-hidden="true"><i class="fa-solid fa-spinner"></i></span>
+                        <strong class="kpi-value">36</strong>
+                        <span class="kpi-label">En Proceso</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-resuelta" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+                        <strong class="kpi-value">38</strong>
+                        <span class="kpi-label">Resueltas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-cerrada" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                        <strong class="kpi-value">12</strong>
+                        <span class="kpi-label">Cerradas</span>
+                    </article>
+                </section>
+
+                <section class="dashboard-grid">
+                    <article class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Estadísticas avanzadas</h2>
+                            <span class="form-hint">Tiempo promedio de resolución</span>
+                        </div>
+
+                        <div class="stat-highlight">
+                            <strong class="stat-highlight-value">6.4 h</strong>
+                            <span class="stat-trend">▼ -18% vs. mes anterior</span>
+                        </div>
+
+                        <div class="bar-chart" aria-label="Tickets resueltos por día">
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 48%;"></div>
+                                <span class="bar-label">Lun</span>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 62%;"></div>
+                                <span class="bar-label">Mar</span>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 85%;"></div>
+                                <span class="bar-label">Mié</span>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 55%;"></div>
+                                <span class="bar-label">Jue</span>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 92%;"></div>
+                                <span class="bar-label">Vie</span>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 40%;"></div>
+                                <span class="bar-label">Sáb</span>
+                            </div>
+                            <div class="bar-col">
+                                <div class="bar-fill" style="height: 28%;"></div>
+                                <span class="bar-label">Dom</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Tickets atendidos por técnico</h2>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Técnico</th>
+                                        <th>Atendidos</th>
+                                        <th>Prom. Resolución</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="tech-cell">
+                                                <span class="avatar avatar-soft">JR</span>
+                                                <span>José Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>42</td>
+                                        <td>5.8 h</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tech-cell">
+                                                <span class="avatar avatar-soft">AV</span>
+                                                <span>Ana Vásquez</span>
+                                            </div>
+                                        </td>
+                                        <td>37</td>
+                                        <td>6.1 h</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tech-cell">
+                                                <span class="avatar avatar-soft">CM</span>
+                                                <span>Carlos Méndez</span>
+                                            </div>
+                                        </td>
+                                        <td>29</td>
+                                        <td>7.3 h</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

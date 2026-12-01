@@ -1,0 +1,90 @@
+import { CONFIG } from '../config.js';
+import { getLocal, setLocal, removeLocal } from './storage.js';
+import { emitEvent, onEvent } from './events.js';
+
+export const getToken = () => getLocal(CONFIG.TOKEN_KEY);
+
+export const setToken = (token) => {
+    setLocal(CONFIG.TOKEN_KEY, token);
+};
+
+export const removeToken = () => {
+    removeLocal(CONFIG.TOKEN_KEY);
+};
+
+/**
+ * Decodifica el payload de un JWT (Base64URL -> JSON) solo para lectura en UI
+ * (exp, role, name). La validacion criptografica siempre la hace el backend.
+ */
+export const parseJwt = (token) => {
+    try {
+        if (!token || typeof token !== 'string') return null;
+        const parts = token.split('.');
+        if (parts.length !== 3) return null;
+
+        const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+        const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
+        const binary = atob(padded);
+        const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+        const json = new TextDecoder().decode(bytes);
+        return JSON.parse(json);
+    } catch {
+        return null;
+    }
+};
+
+export const getCurrentUser = () => {
+    const token = getToken();
+    return parseJwt(token);
+};
+
+export const isAuthenticated = () => {
+    const token = getToken();
+    const payload = parseJwt(token);
+    if (!payload) {
+        if (token) removeToken();
+        return false;
+    }
+
+    if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) {
+        removeToken();
+        return false;
+    }
+
+    return true;
+};
+
+export const hasRole = (allowedRoles = []) => {
+    if (!allowedRoles || allowedRoles.length === 0) return true;
+    const user = getCurrentUser();
+    if (!user) return false;
+
+    if (Array.isArray(user.roles)) {
+        return allowedRoles.some((role) => user.roles.includes(role));
+    }
+    return allowedRoles.includes(user.role);
+};
+
+export const logout = (redirectPath = '/') => {
+    removeToken();
+    emitEvent('auth:logged-out');
+    if (redirectPath) {
+        window.location.hash = `#${redirectPath}`;
+    }
+};
+
+/**
+ * Sincroniza cierre/inicio de sesion entre pestanas usando localStorage
+ * y conecta eventos globales de autenticacion.
+ */
+export const initAuth = ({ onSessionChange } = {}) => {
+    onEvent('auth:logout', () => logout());
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === `${CONFIG.STORAGE_PREFIX}${CONFIG.TOKEN_KEY}`) {
+            if (typeof onSessionChange === 'function') {
+                onSessionChange(Boolean(e.newValue));
+            }
+        }
+    });
+};

@@ -1,0 +1,8 @@
+.ui-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.15s ease;
+}

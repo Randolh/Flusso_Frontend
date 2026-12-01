@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Glosario de Iconos (Font Awesome)</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        .glossary-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .glossary-search {
+            max-width: 360px;
+            width: 100%;
+        }
+        .glossary-section {
+            margin-bottom: 32px;
+        }
+        .glossary-section h2 {
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 14px;
+        }
+        .icon-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+        .icon-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .icon-preview {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+        .icon-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--color-text);
+        }
+        .icon-tag {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+        .icon-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            background: #f8fafc;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            padding: 6px 10px;
+            color: #0f172a;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        .icon-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .copy-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+            z-index: 100;
+        }
+        .copy-toast.is-visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Glosario de Iconos:</strong> Font Awesome 6 Free</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <main class="index-page">
+        <header class="index-header">
+            <div class="index-brand">
+                <span class="index-brand-icon" aria-hidden="true"><i class="fa-solid fa-icons"></i></span>
+                <div>
+                    <h1>Glosario de Iconos</h1>
+                    <p>Haz clic en <strong>Copiar clase</strong> o <strong>Copiar HTML</strong> para usar cualquier icono en los wireframes o en la SPA.</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="glossary-toolbar">
+            <input id="icon-filter" type="search" class="form-control glossary-search" placeholder="Buscar icono o uso (ej. house, ticket, admin, filtro)..." aria-label="Buscar icono">
+            <span class="badge badge-user">CDN: Font Awesome 6.5.2 Free</span>
+        </div>
+
+        <div id="glossary-container"></div>
+    </main>
+
+    <div id="copy-toast" class="copy-toast" role="status" aria-live="polite">Copiado al portapapeles</div>
+
+    <script>
+        const ICON_GROUPS = [
+            {
+                title: "1. Navegación y Sidebar (Usados actualmente)",
+                icon: "fa-solid fa-compass",
+                items: [
+                    { label: "Dashboard / Inicio", cls: "fa-solid fa-house", status: "En uso" },
+                    { label: "Tickets / Mis Tickets", cls: "fa-solid fa-ticket", status: "En uso" },
+                    { label: "Nuevo Ticket", cls: "fa-solid fa-circle-plus", status: "En uso" },
+                    { label: "Perfil", cls: "fa-solid fa-user", status: "En uso" },
+                    { label: "Administración", cls: "fa-solid fa-users-gear", status: "En uso" },
+                    { label: "Auditoría", cls: "fa-solid fa-clipboard-list", status: "En uso" },
+                    { label: "Cerrar sesión", cls: "fa-solid fa-right-from-bracket", status: "En uso" }
+                ]
+            },
+            {
+                title: "2. KPIs y Estados de Ticket (Usados actualmente)",
+                icon: "fa-solid fa-chart-pie",
+                items: [
+                    { label: "Total de tickets", cls: "fa-solid fa-layer-group", status: "En uso" },
+                    { label: "Estado ABIERTA", cls: "fa-solid fa-circle-exclamation", status: "En uso" },
+                    { label: "Estado ASIGNADA", cls: "fa-solid fa-user-check", status: "En uso" },
+                    { label: "Estado EN_PROCESO", cls: "fa-solid fa-spinner", status: "En uso" },
+                    { label: "Estado RESUELTA", cls: "fa-solid fa-circle-check", status: "En uso" },
+                    { label: "Estado CERRADA", cls: "fa-solid fa-lock", status: "En uso" }
+                ]
+            },
+            {
+                title: "3. Acciones de Tabla (Usados actualmente)",
+                icon: "fa-solid fa-bolt",
+                items: [
+                    { label: "Ver detalle", cls: "fa-solid fa-eye", status: "En uso" },
+                    { label: "Editar ticket", cls: "fa-solid fa-pen-to-square", status: "En uso" }
+                ]
+            },
+            {
+                title: "4. Autenticación y Roles (Posibles a utilizar)",
+                icon: "fa-solid fa-shield-halved",
+                items: [
+                    { label: "Iniciar sesión", cls: "fa-solid fa-right-to-bracket", status: "Sugerido" },
+                    { label: "Registrarse", cls: "fa-solid fa-user-plus", status: "Sugerido" },
+                    { label: "Correo electrónico", cls: "fa-solid fa-envelope", status: "Sugerido" },
+                    { label: "Contraseña", cls: "fa-solid fa-key", status: "Sugerido" },
+                    { label: "Ocultar contraseña", cls: "fa-solid fa-eye-slash", status: "Sugerido" },
+                    { label: "Rol ADMIN", cls: "fa-solid fa-shield-halved", status: "Sugerido" },
+                    { label: "Rol TECHNICIAN", cls: "fa-solid fa-screwdriver-wrench", status: "Sugerido" },
+                    { label: "Rol USER", cls: "fa-solid fa-user-tag", status: "Sugerido" }
+                ]
+            },
+            {
+                title: "5. Categorías de Ticket (Posibles a utilizar)",
+                icon: "fa-solid fa-tags",
+                items: [
+                    { label: "HARDWARE", cls: "fa-solid fa-desktop", status: "Sugerido" },
+                    { label: "SOFTWARE", cls: "fa-solid fa-laptop-code", status: "Sugerido" },
+                    { label: "REDES", cls: "fa-solid fa-network-wired", status: "Sugerido" },
+                    { label: "ACCESOS", cls: "fa-solid fa-id-badge", status: "Sugerido" },
+                    { label: "OTROS", cls: "fa-solid fa-box-archive", status: "Sugerido" }
+                ]
+            },
+            {
+                title: "6. Búsqueda, Filtros, Comentarios y Reportes",
+                icon: "fa-solid fa-toolbox",
+                items: [
+                    { label: "Buscar", cls: "fa-solid fa-magnifying-glass", status: "Sugerido" },
+                    { label: "Filtrar", cls: "fa-solid fa-filter", status: "Sugerido" },
+                    { label: "Limpiar filtros", cls: "fa-solid fa-filter-circle-xmark", status: "Sugerido" },
+                    { label: "Ordenar", cls: "fa-solid fa-sort", status: "Sugerido" },
+                    { label: "Página anterior", cls: "fa-solid fa-chevron-left", status: "Sugerido" },
+                    { label: "Página siguiente", cls: "fa-solid fa-chevron-right", status: "Sugerido" },
+                    { label: "Comentarios", cls: "fa-solid fa-comments", status: "Sugerido" },
+                    { label: "Enviar comentario", cls: "fa-solid fa-paper-plane", status: "Sugerido" },
+                    { label: "Historial / Timeline", cls: "fa-solid fa-clock-rotate-left", status: "Sugerido" },
+                    { label: "Guardar cambios", cls: "fa-solid fa-floppy-disk", status: "Sugerido" },
+                    { label: "Cancelar / Cerrar", cls: "fa-solid fa-xmark", status: "Sugerido" },
+                    { label: "Estadísticas / Reportes", cls: "fa-solid fa-chart-line", status: "Sugerido" },
+                    { label: "Tiempo promedio", cls: "fa-solid fa-stopwatch", status: "Sugerido" },
+                    { label: "Alerta / Error", cls: "fa-solid fa-triangle-exclamation", status: "Sugerido" },
+                    { label: "Información", cls: "fa-solid fa-circle-info", status: "Sugerido" }
+                ]
+            }
+        ];
+
+        const container = document.getElementById("glossary-container");
+        const filterInput = document.getElementById("icon-filter");
+        const toast = document.getElementById("copy-toast");
+        let toastTimer;
+
+        function showToast(text) {
+            toast.textContent = text;
+            toast.classList.add("is-visible");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 1800);
+        }
+
+        async function copyText(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast("Copiado: " + text);
+            } catch {
+                showToast("No se pudo copiar automáticamente");
+            }
+        }
+
+        function renderGlossary(query = "") {
+            const q = query.trim().toLowerCase();
+            container.innerHTML = "";
+
+            ICON_GROUPS.forEach(group => {
+                const filtered = group.items.filter(item =>
+                    item.label.toLowerCase().includes(q) ||
+                    item.cls.toLowerCase().includes(q) ||
+                    item.status.toLowerCase().includes(q)
+                );
+
+                if (filtered.length === 0) return;
+
+                const section = document.createElement("section");
+                section.className = "glossary-section";
+
+                const heading = document.createElement("h2");
+                heading.innerHTML = `<i class="${group.icon}" aria-hidden="true"></i> ${group.title}`;
+                section.appendChild(heading);
+
+                const grid = document.createElement("div");
+                grid.className = "glossary-grid";
+
+                filtered.forEach(item => {
+                    const htmlTag = `<i class="${item.cls}" aria-hidden="true"></i>`;
+                    const card = document.createElement("article");
+                    card.className = "icon-card";
+                    card.innerHTML = `
+                        <div class="icon-card-head">
+                            <span class="icon-preview" aria-hidden="true"><i class="${item.cls}"></i></span>
+                            <div>
+                                <div class="icon-title">${item.label}</div>
+                                <div class="icon-tag">${item.status}</div>
+                            </div>
+                        </div>
+                        <code class="icon-code">${item.cls}</code>
+                        <div class="icon-actions">
+                            <button type="button" class="btn btn-primary btn-sm copy-class-btn">Copiar clase</button>
+                            <button type="button" class="btn btn-secondary btn-sm copy-html-btn">Copiar HTML</button>
+                        </div>
+                    `;
+                    card.querySelector(".copy-class-btn").addEventListener("click", () => copyText(item.cls));
+                    card.querySelector(".copy-html-btn").addEventListener("click", () => copyText(htmlTag));
+                    grid.appendChild(card);
+                });
+
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+        }
+
+        filterInput.addEventListener("input", e => renderGlossary(e.target.value));
+        renderGlossary();
+    </script>
+</body>
+</html>

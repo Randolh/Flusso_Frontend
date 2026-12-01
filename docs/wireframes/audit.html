@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Bitácora de Auditoría</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Wireframe 5b:</strong> Bitácora de Auditoría — Solo ADMIN (GET /api/audit — Solo lectura)</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegación administrativa">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true">F</span>
+                <span>Flusso</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link" href="dashboard-admin.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+                <a class="sidebar-link" href="tickets.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Tickets</a>
+                <a class="sidebar-link" href="admin.html"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Administración</a>
+                <a class="sidebar-link is-active" href="audit.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Auditoría</a>
+                <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="btn sidebar-logout" href="auth.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1>Bitácora de Auditoría</h1>
+                    <p class="topbar-subtitle">Registro inmutable de operaciones administrativas del sistema.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="badge badge-admin">ADMIN</span>
+                    <div class="user-pill">
+                        <span class="avatar">AD</span>
+                        <span>Administrador</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="card">
+                    <div class="audit-filters">
+                        <div class="form-group">
+                            <label class="form-label" for="search-audit">Buscar en bitácora</label>
+                            <input
+                                id="search-audit"
+                                type="search"
+                                class="form-control"
+                                placeholder="Buscar por usuario, acción o entidad..."
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="filter-audit-date">Fecha</label>
+                            <input id="filter-audit-date" type="date" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Fecha y hora</th>
+                                    <th>Usuario</th>
+                                    <th>Acción</th>
+                                    <th>Entidad</th>
+                                    <th>Detalle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>29 nov 2026, 10:27</td>
+                                    <td>admin@technova.com</td>
+                                    <td><span class="badge badge-asignada">Asignación</span></td>
+                                    <td class="ticket-id">TICKET #1042</td>
+                                    <td>Ticket #TK-1042 asignado a José Ramírez</td>
+                                </tr>
+                                <tr>
+                                    <td>28 nov 2026, 17:02</td>
+                                    <td>admin@technova.com</td>
+                                    <td><span class="badge badge-admin">Cambio de rol</span></td>
+                                    <td>USER #14</td>
+                                    <td>Usuario carlos@technova.com: USER → TECHNICIAN</td>
+                                </tr>
+                                <tr>
+                                    <td>27 nov 2026, 13:21</td>
+                                    <td>admin@technova.com</td>
+                                    <td><span class="badge badge-en-proceso">Reasignación</span></td>
+                                    <td class="ticket-id">TICKET #1039</td>
+                                    <td>Ticket #TK-1039 reasignado a Ana Vásquez</td>
+                                </tr>
+                                <tr>
+                                    <td>26 nov 2026, 09:47</td>
+                                    <td>admin@technova.com</td>
+                                    <td><span class="badge badge-resuelta">Creación</span></td>
+                                    <td>USER #15</td>
+                                    <td>Nuevo usuario aprovisionado: ana@technova.com (TECHNICIAN)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="pagination-bar">
+                        <span class="pagination-info">Mostrando 1–4 de 28 registros</span>
+                        <nav class="pagination-controls" aria-label="Paginación de auditoría">
+                            <button type="button" class="page-btn" aria-label="Página anterior">&lt;</button>
+                            <button type="button" class="page-btn is-active" aria-current="page">1</button>
+                            <button type="button" class="page-btn">2</button>
+                            <button type="button" class="page-btn">3</button>
+                            <button type="button" class="page-btn" aria-label="Página siguiente">&gt;</button>
+                        </nav>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

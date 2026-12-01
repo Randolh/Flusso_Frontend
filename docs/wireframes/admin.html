@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Administración (Solo ADMIN)</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Wireframe 5a:</strong> Administración (GET /api/users, /technicians, PATCH /users/{id}/role &amp; /tickets/{id}/assign)</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegación administrativa">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true">F</span>
+                <span>Flusso</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link" href="dashboard-admin.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+                <a class="sidebar-link" href="tickets.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Tickets</a>
+                <a class="sidebar-link is-active" href="admin.html"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> Administración</a>
+                <a class="sidebar-link" href="audit.html"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> Auditoría</a>
+                <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="btn sidebar-logout" href="auth.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1>Administración</h1>
+                    <p class="topbar-subtitle">Gestión de usuarios, técnicos disponibles y asignación de tickets.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="badge badge-admin">ADMIN</span>
+                    <div class="user-pill">
+                        <span class="avatar">AD</span>
+                        <span>Administrador</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="card">
+                    <div class="tabs" role="tablist" aria-label="Módulos administrativos">
+                        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="users">
+                            Usuarios
+                        </button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="technicians">
+                            Técnicos
+                        </button>
+                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="assign">
+                            Asignación de Tickets
+                        </button>
+                    </div>
+
+                    <!-- Tab 1: Gestión de Usuarios -->
+                    <div id="tab-users" class="tab-panel">
+                        <div class="admin-header-row">
+                            <div>
+                                <h2 class="card-title">Gestión de Usuarios</h2>
+                                <p class="form-hint">Consulta y modifica roles de los usuarios registrados.</p>
+                            </div>
+                            <button type="button" class="btn btn-primary">+ Nuevo Usuario</button>
+                        </div>
+
+                        <div class="admin-filters">
+                            <div class="form-group">
+                                <label class="form-label" for="search-user">Buscar</label>
+                                <input id="search-user" type="search" class="form-control" placeholder="Buscar por nombre o correo...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="filter-role">Rol</label>
+                                <select id="filter-role" class="form-control">
+                                    <option value="">Todos</option>
+                                    <option value="ADMIN">ADMIN</option>
+                                    <option value="TECHNICIAN">TECHNICIAN</option>
+                                    <option value="USER">USER</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="filter-user-status">Estado</label>
+                                <select id="filter-user-status" class="form-control">
+                                    <option value="">Todos</option>
+                                    <option value="ACTIVE">Activo</option>
+                                    <option value="INACTIVE">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Usuario</th>
+                                        <th>Correo</th>
+                                        <th>Rol</th>
+                                        <th>Estado</th>
+                                        <th>Cambiar Rol</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <span class="avatar avatar-soft">CR</span>
+                                                <span>Claire Redfield</span>
+                                            </div>
+                                        </td>
+                                        <td>claire@technova.com</td>
+                                        <td><span class="badge badge-admin">ADMIN</span></td>
+                                        <td><span class="badge status-active">Activo</span></td>
+                                        <td><span class="form-hint">Cuenta actual</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <span class="avatar avatar-soft">JR</span>
+                                                <span>José Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>jose@technova.com</td>
+                                        <td><span class="badge badge-technician">TECHNICIAN</span></td>
+                                        <td><span class="badge status-active">Activo</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-secondary btn-sm">Cambiar Rol</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <span class="avatar avatar-soft">AV</span>
+                                                <span>Ana Vásquez</span>
+                                            </div>
+                                        </td>
+                                        <td>ana@technova.com</td>
+                                        <td><span class="badge badge-technician">TECHNICIAN</span></td>
+                                        <td><span class="badge status-active">Activo</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-secondary btn-sm">Cambiar Rol</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <span class="avatar avatar-soft">CM</span>
+                                                <span>Carlos Méndez</span>
+                                            </div>
+                                        </td>
+                                        <td>carlos@technova.com</td>
+                                        <td><span class="badge badge-user">USER</span></td>
+                                        <td><span class="badge status-active">Activo</span></td>
+                                        <td>
+                                            <button type="button" class="btn btn-secondary btn-sm">Cambiar Rol</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Técnicos Disponibles -->
+                    <div id="tab-technicians" class="tab-panel" hidden>
+                        <div class="admin-header-row">
+                            <div>
+                                <h2 class="card-title">Técnicos Disponibles</h2>
+                                <p class="form-hint">Personal técnico activo para asignación de incidencias (GET /api/users/technicians).</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Técnico</th>
+                                        <th>Correo</th>
+                                        <th>Tickets Asignados</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <span class="avatar avatar-soft">JR</span>
+                                                <span>José Ramírez</span>
+                                            </div>
+                                        </td>
+                                        <td>jose@technova.com</td>
+                                        <td>6 activos</td>
+                                        <td><span class="badge status-active">Disponible</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="user-cell">
+                                                <span class="avatar avatar-soft">AV</span>
+                                                <span>Ana Vásquez</span>
+                                            </div>
+                                        </td>
+                                        <td>ana@technova.com</td>
+                                        <td>4 activos</td>
+                                        <td><span class="badge status-active">Disponible</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Asignación y Reasignación de Tickets -->
+                    <div id="tab-assign" class="tab-panel" hidden>
+                        <div class="admin-header-row">
+                            <div>
+                                <h2 class="card-title">Asignación y Reasignación de Tickets</h2>
+                                <p class="form-hint">Asigna tickets en estado ABIERTA o reasigna en estado ASIGNADA (PATCH /api/tickets/{id}/assign).</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Título</th>
+                                        <th>Prioridad</th>
+                                        <th>Estado</th>
+                                        <th>Técnico</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="ticket-id">#TK-1032</td>
+                                        <td>Falla en teclado de laptop asignada</td>
+                                        <td><span class="badge badge-critica">CRITICA</span></td>
+                                        <td><span class="badge badge-abierta">ABIERTA</span></td>
+                                        <td>
+                                            <div class="assign-inline">
+                                                <select class="form-control" aria-label="Seleccionar técnico para #TK-1032">
+                                                    <option value="">Seleccionar técnico...</option>
+                                                    <option value="2">José Ramírez</option>
+                                                    <option value="3">Ana Vásquez</option>
+                                                </select>
+                                                <button type="button" class="btn btn-primary btn-sm">Asignar</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="ticket-id">#TK-1039</td>
+                                        <td>Error al generar reporte mensual</td>
+                                        <td><span class="badge badge-media">MEDIA</span></td>
+                                        <td><span class="badge badge-asignada">ASIGNADA</span></td>
+                                        <td>
+                                            <div class="assign-inline">
+                                                <select class="form-control" aria-label="Reasignar técnico para #TK-1039">
+                                                    <option value="2" selected>José Ramírez</option>
+                                                    <option value="3">Ana Vásquez</option>
+                                                </select>
+                                                <button type="button" class="btn btn-secondary btn-sm">Reasignar</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const panels = {
+            users: document.getElementById('tab-users'),
+            technicians: document.getElementById('tab-technicians'),
+            assign: document.getElementById('tab-assign')
+        };
+
+        tabBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.tab;
+                Object.entries(panels).forEach(([key, panel]) => {
+                    panel.hidden = key !== target;
+                });
+                tabBtns.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-selected', String(active));
+                });
+            });
+        });
+    </script>
+</body>
+</html>

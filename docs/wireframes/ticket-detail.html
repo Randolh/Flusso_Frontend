@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Detalle del Ticket</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/ticket-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Wireframe 4:</strong> Detalle del Ticket (GET /api/tickets/{id}, /history, /comments &amp; PATCH /status)</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegación principal">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true">F</span>
+                <span>Flusso</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+                <a class="sidebar-link is-active" href="tickets.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Mis Tickets</a>
+                <a class="sidebar-link" href="tickets.html#nuevo"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Nuevo Ticket</a>
+                <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="btn sidebar-logout" href="auth.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1>Detalle del Ticket</h1>
+                    <p class="topbar-subtitle">Seguimiento, historial inmutable y comentarios cronológicos.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="badge badge-technician">TECHNICIAN</span>
+                    <div class="user-pill">
+                        <span class="avatar">JR</span>
+                        <span>José Ramírez</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <a href="tickets.html" class="back-link">← Volver a la lista</a>
+
+                <section class="card ticket-header-card" aria-label="Encabezado del ticket">
+                    <div class="ticket-header-meta">
+                        <div class="ticket-title-row">
+                            <span class="ticket-id">#TK-1042</span>
+                            <h2>Problema de acceso al sistema</h2>
+                            <span class="badge badge-en-proceso">EN_PROCESO</span>
+                            <span class="badge badge-alta">Prioridad: ALTA</span>
+                        </div>
+                        <p class="ticket-submeta">
+                            Creado por: <strong>Claire Redfield</strong> • 28 nov 2026, 09:14
+                        </p>
+                    </div>
+
+                    <div class="ticket-actions" aria-label="Acciones disponibles según rol y estado">
+                        <button type="button" class="btn btn-secondary" disabled title="Disponible solo en estado ASIGNADA">
+                            ▶ Iniciar Atención
+                        </button>
+                        <button type="button" class="btn btn-primary">
+                            ✓ Marcar Resuelta
+                        </button>
+                    </div>
+                </section>
+
+                <section class="detail-grid">
+                    <article class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Información general</h3>
+                        </div>
+
+                        <div class="info-list">
+                            <div class="info-row">
+                                <span class="info-label">Categoría</span>
+                                <span>ACCESOS</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Descripción</span>
+                                <span>
+                                    No puedo ingresar al sistema corporativo desde esta mañana.
+                                    Muestra el error 401 al intentar validar mis credenciales.
+                                </span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Solicitante</span>
+                                <span>Claire Redfield (claire@technova.com)</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Técnico asignado</span>
+                                <span>José Ramírez</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Fechas</span>
+                                <span>
+                                    Creación: 28 nov 2026, 09:14<br>
+                                    Última actualización: 29 nov 2026, 10:27
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="tabs" role="tablist" aria-label="Historial y comentarios del ticket">
+                            <button
+                                type="button"
+                                class="tab-btn is-active"
+                                role="tab"
+                                aria-selected="true"
+                                data-panel="history"
+                            >
+                                Historial
+                            </button>
+                            <button
+                                type="button"
+                                class="tab-btn"
+                                role="tab"
+                                aria-selected="false"
+                                data-panel="comments"
+                            >
+                                Comentarios (3)
+                            </button>
+                        </div>
+
+                        <!-- Panel Historial (Solo lectura / inmutable) -->
+                        <div id="panel-history" class="tab-panel">
+                            <ul class="timeline">
+                                <li class="timeline-item">
+                                    <span class="timeline-dot is-warning" aria-hidden="true"></span>
+                                    <span class="badge badge-en-proceso">ASIGNADA → EN_PROCESO</span>
+                                    <p class="timeline-desc">El técnico José Ramírez inició la atención del ticket.</p>
+                                    <span class="timeline-time">29 nov 2026, 10:27</span>
+                                </li>
+                                <li class="timeline-item">
+                                    <span class="timeline-dot is-info" aria-hidden="true"></span>
+                                    <span class="badge badge-asignada">ABIERTA → ASIGNADA</span>
+                                    <p class="timeline-desc">El ticket fue asignado a José Ramírez por Administrador.</p>
+                                    <span class="timeline-time">28 nov 2026, 14:05</span>
+                                </li>
+                                <li class="timeline-item">
+                                    <span class="timeline-dot is-danger" aria-hidden="true"></span>
+                                    <span class="badge badge-abierta">ABIERTA</span>
+                                    <p class="timeline-desc">Ticket creado por Claire Redfield.</p>
+                                    <span class="timeline-time">28 nov 2026, 09:14</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Panel Comentarios -->
+                        <div id="panel-comments" class="tab-panel" hidden>
+                            <div class="comments-list">
+                                <div class="comment-item">
+                                    <div class="comment-header">
+                                        <span class="comment-author">Claire Redfield (USER)</span>
+                                        <span class="comment-date">28 nov 2026, 09:20</span>
+                                    </div>
+                                    <p class="comment-body">Adjunto el detalle: ocurre únicamente desde la red de oficina.</p>
+                                </div>
+
+                                <div class="comment-item">
+                                    <div class="comment-header">
+                                        <span class="comment-author">Administrador (ADMIN)</span>
+                                        <span class="comment-date">28 nov 2026, 14:06</span>
+                                    </div>
+                                    <p class="comment-body">Asignado al área de accesos para revisión prioritaria.</p>
+                                </div>
+
+                                <div class="comment-item">
+                                    <div class="comment-header">
+                                        <span class="comment-author">José Ramírez (TECHNICIAN)</span>
+                                        <span class="comment-date">29 nov 2026, 10:30</span>
+                                    </div>
+                                    <p class="comment-body">Revisando registros de sesión y permisos del usuario.</p>
+                                </div>
+                            </div>
+
+                            <form class="comment-form" novalidate>
+                                <div class="form-group">
+                                    <label class="form-label" for="new-comment">Agregar comentario</label>
+                                    <textarea
+                                        id="new-comment"
+                                        rows="3"
+                                        class="form-control"
+                                        placeholder="Escribe una actualización o respuesta..."
+                                        required
+                                    ></textarea>
+                                </div>
+                                <div class="comment-form-actions">
+                                    <button type="submit" class="btn btn-primary btn-sm">Enviar comentario</button>
+                                </div>
+                            </form>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const historyPanel = document.getElementById('panel-history');
+        const commentsPanel = document.getElementById('panel-comments');
+
+        tabButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const isHistory = btn.dataset.panel === 'history';
+                historyPanel.hidden = !isHistory;
+                commentsPanel.hidden = isHistory;
+                tabButtons.forEach((b) => {
+                    const active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-selected', String(active));
+                });
+            });
+        });
+    </script>
+</body>
+</html>

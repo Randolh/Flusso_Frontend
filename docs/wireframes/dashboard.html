@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Dashboard (Usuario / Técnico)</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <div class="wireframe-banner">
+        <span><strong>Wireframe 2a:</strong> Dashboard Usuario / Técnico (GET /api/reports/summary)</span>
+        <a href="index.html">← Volver al índice de wireframes</a>
+    </div>
+
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Navegación principal">
+            <div class="sidebar-brand">
+                <span class="sidebar-brand-icon" aria-hidden="true">F</span>
+                <span>Flusso</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="sidebar-link is-active" href="dashboard.html"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+                <a class="sidebar-link" href="tickets.html"><i class="fa-solid fa-ticket" aria-hidden="true"></i> Mis Tickets</a>
+                <a class="sidebar-link" href="tickets.html#nuevo"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Nuevo Ticket</a>
+                <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user" aria-hidden="true"></i> Perfil</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a class="btn sidebar-logout" href="auth.html"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Cerrar sesión</a>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-title-group">
+                    <h1>¡Hola, Claire!</h1>
+                    <p class="topbar-subtitle">Aquí tienes un resumen de tus solicitudes de soporte.</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <span class="badge badge-user">USER</span>
+                    <div class="user-pill">
+                        <span class="avatar">CR</span>
+                        <span>Claire Redfield</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="main-content">
+                <section class="kpi-grid" aria-label="Resumen de tickets">
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-total" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+                        <strong class="kpi-value">12</strong>
+                        <span class="kpi-label">Total</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-abierta" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></span>
+                        <strong class="kpi-value">3</strong>
+                        <span class="kpi-label">Abiertas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-asignada" aria-hidden="true"><i class="fa-solid fa-user-check"></i></span>
+                        <strong class="kpi-value">2</strong>
+                        <span class="kpi-label">Asignadas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-proceso" aria-hidden="true"><i class="fa-solid fa-spinner"></i></span>
+                        <strong class="kpi-value">4</strong>
+                        <span class="kpi-label">En Proceso</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-resuelta" aria-hidden="true"><i class="fa-solid fa-circle-check"></i></span>
+                        <strong class="kpi-value">2</strong>
+                        <span class="kpi-label">Resueltas</span>
+                    </article>
+                    <article class="kpi-card">
+                        <span class="kpi-icon kpi-icon-cerrada" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                        <strong class="kpi-value">1</strong>
+                        <span class="kpi-label">Cerradas</span>
+                    </article>
+                </section>
+
+                <section class="dashboard-grid">
+                    <article class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Mis tickets recientes</h2>
+                            <a href="tickets.html" class="btn btn-secondary btn-sm">Ver todos →</a>
+                        </div>
+
+                        <div class="recent-list">
+                            <a class="recent-item" href="ticket-detail.html">
+                                <div class="recent-item-main">
+                                    <span class="ticket-id">#TK-1042</span>
+                                    <span class="recent-item-title">Problema de acceso al sistema</span>
+                                </div>
+                                <span class="badge badge-en-proceso">EN_PROCESO</span>
+                            </a>
+
+                            <a class="recent-item" href="ticket-detail.html">
+                                <div class="recent-item-main">
+                                    <span class="ticket-id">#TK-1039</span>
+                                    <span class="recent-item-title">Error al generar reporte mensual</span>
+                                </div>
+                                <span class="badge badge-asignada">ASIGNADA</span>
+                            </a>
+
+                            <a class="recent-item" href="ticket-detail.html">
+                                <div class="recent-item-main">
+                                    <span class="ticket-id">#TK-1035</span>
+                                    <span class="recent-item-title">Solicitud de acceso a VPN corporativa</span>
+                                </div>
+                                <span class="badge badge-resuelta">RESUELTA</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Estado de mis tickets</h2>
+                        </div>
+
+                        <div class="chart-layout">
+                            <div class="donut-chart" role="img" aria-label="Distribución de tickets por estado">
+                                <div class="donut-hole">
+                                    <strong>12</strong>
+                                    <span>Tickets</span>
+                                </div>
+                            </div>
+
+                            <ul class="chart-legend">
+                                <li><span class="legend-dot" style="background: var(--color-danger);"></span> Abiertas (3)</li>
+                                <li><span class="legend-dot" style="background: var(--color-info);"></span> Asignadas (2)</li>
+                                <li><span class="legend-dot" style="background: var(--color-warning);"></span> En Proceso (4)</li>
+                                <li><span class="legend-dot" style="background: var(--color-success);"></span> Resueltas (2)</li>
+                                <li><span class="legend-dot" style="background: #94a3b8;"></span> Cerradas (1)</li>
+                            </ul>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

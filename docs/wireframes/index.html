@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flusso — Índice de Wireframes</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="app">
+    <main class="index-page">
+        <header class="index-header">
+            <div class="index-brand">
+                <span class="index-brand-icon" aria-hidden="true">F</span>
+                <div>
+                    <h1>Wireframes</h1>
+                </div>
+            </div>
+        </header>
+
+        <section class="wireframe-grid" aria-label="Listado de wireframes">
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-admin">1. Autenticación</span>
+                    <h2>Login y Registro</h2>
+                    <p>Formulario con pestañas para inicio de sesión y registro público (rol USER automático, sin OAuth externo).</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>auth.html + auth.css</span>
+                    <a href="auth.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-user">2a. Dashboard USER / TECH</span>
+                    <h2>Dashboard Usuario / Técnico</h2>
+                    <p>Indicadores por estado (/api/reports/summary), tickets recientes y gráfico de distribución.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>dashboard.html + dashboard.css</span>
+                    <a href="dashboard.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-admin">2b. Dashboard ADMIN</span>
+                    <h2>Dashboard Administrador</h2>
+                    <p>Vista extendida con métricas globales, tiempo promedio de resolución y desempeño por técnico.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>dashboard-admin.html + dashboard.css</span>
+                    <a href="dashboard-admin.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-en-proceso">3. Tickets</span>
+                    <h2>Gestión de Tickets</h2>
+                    <p>Listado paginado, búsqueda por ID/título, filtros combinados (categoría, prioridad, estado) y modal de creación.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>tickets.html + tickets.css</span>
+                    <a href="tickets.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-technician">4. Detalle</span>
+                    <h2>Detalle del Ticket</h2>
+                    <p>Información general, acciones dinámicas por rol y estado, línea de tiempo inmutable y comentarios.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>ticket-detail.html + ticket-detail.css</span>
+                    <a href="ticket-detail.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-admin">5a. Administración</span>
+                    <h2>Panel de Administración</h2>
+                    <p>Exclusivo ADMIN: gestión de usuarios y roles, consulta de técnicos y asignación/reasignación de tickets.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>admin.html + admin.css</span>
+                    <a href="admin.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-admin">5b. Auditoría</span>
+                    <h2>Bitácora de Auditoría</h2>
+                    <p>Registro inmutable de solo lectura de asignaciones, reasignaciones, cambios de rol y creaciones.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>audit.html + admin.css</span>
+                    <a href="audit.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-user">6. Perfil</span>
+                    <h2>Perfil de Usuario</h2>
+                    <p>Consulta de perfil propio (/api/users/me) con rol de solo lectura según restricción RF-01.32.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>profile.html + profile.css</span>
+                    <a href="profile.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+
+            <article class="card wireframe-card">
+                <div>
+                    <span class="badge badge-technician">Recursos UI</span>
+                    <h2>Glosario de Iconos</h2>
+                    <p>Catálogo interactivo de Font Awesome 6 Free con botones para copiar la clase o etiqueta HTML.</p>
+                </div>
+                <div class="wireframe-meta">
+                    <span>icons-glossary.html</span>
+                    <a href="icons-glossary.html" class="btn btn-primary btn-sm">Abrir</a>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

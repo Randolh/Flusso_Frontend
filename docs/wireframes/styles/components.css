@@ -1,0 +1,288 @@
+/* Componentes reutilizables (Cards, Badges, Tablas, Formularios, Tabs, Paginación) */
+.card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 20px;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.avatar-soft {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Badges de Estado (ABIERTA, ASIGNADA, EN_PROCESO, RESUELTA, CERRADA) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-abierta {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.badge-asignada {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.badge-en-proceso {
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+.badge-resuelta {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge-cerrada {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+}
+
+/* Badges de Prioridad (BAJA, MEDIA, ALTA, CRITICA) */
+.badge-baja {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge-media {
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+.badge-alta {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.badge-critica {
+    background-color: #7f1d1d;
+    color: #ffffff;
+}
+
+/* Badges de Rol (ADMIN, TECHNICIAN, USER) */
+.badge-admin {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.badge-technician {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.badge-user {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+}
+
+/* Formularios */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-label .required {
+    color: var(--color-danger);
+}
+
+.form-control {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    font-size: 0.9rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.form-control[readonly],
+.form-control:disabled {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+    cursor: not-allowed;
+}
+
+.form-hint {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+/* Tablas */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.data-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--color-surface-alt);
+}
+
+.ticket-id {
+    font-weight: 700;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+/* Paginación */
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+}
+
+.pagination-info {
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.page-btn.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 20px;
+}
+
+.tab-btn {
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    cursor: pointer;
+}
+
+.tab-btn.is-active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* Alertas / Toast de muestra */
+.alert {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    border: 1px solid transparent;
+}
+
+.alert-info {
+    background-color: var(--color-primary-soft);
+    border-color: rgba(79, 70, 229, 0.25);
+    color: var(--color-primary);
+}

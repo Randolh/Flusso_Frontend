@@ -1,0 +1,85 @@
+/* Estilos específicos para el índice de navegación de wireframes */
+.index-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 20px 56px;
+}
+
+.index-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.index-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.index-brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #6366f1, var(--color-primary));
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.index-header h1 {
+    font-size: 1.55rem;
+    font-weight: 800;
+}
+
+.index-header p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+.wireframe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+}
+
+.wireframe-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wireframe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.wireframe-card h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.wireframe-card p {
+    font-size: 0.86rem;
+    color: var(--color-text-muted);
+}
+
+.wireframe-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
