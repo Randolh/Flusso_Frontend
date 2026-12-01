@@ -1,6 +1,6 @@
 import { CONFIG } from '../config.js';
 import { apiRequest } from '../core/api.js';
-import { setToken } from '../core/auth.js';
+import { setToken, setSessionUser } from '../core/auth.js';
 
 const MOCK_USERS = {
     'admin@demo.com': {
@@ -53,6 +53,26 @@ export async function login(email, password) {
 
     if (data?.token) {
         setToken(data.token);
+        setSessionUser({
+            id: data.id,
+            nombre: data.nombre,
+            email: data.email,
+            role: data.rol
+        });
     }
     return data;
+}
+
+export async function register({ nombre, email, password }) {
+    return apiRequest('/auth/register', {
+        method: 'POST',
+        skipAuthRedirect: true,
+        body: JSON.stringify({ nombre, email, password })
+    });
+}
+
+export async function fetchCurrentUser() {
+    const user = await apiRequest('/users/me', { skipAuthRedirect: false });
+    setSessionUser(user);
+    return user;
 }

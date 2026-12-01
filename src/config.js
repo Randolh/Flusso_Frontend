@@ -17,9 +17,8 @@ export const CONFIG = {
     DEFAULT_AUTH_ROUTE: '/dashboard',
     LOGIN_ROUTE: '/login',
 
-    // Solo funciona en entorno local (localhost / 127.0.0.1); en produccion siempre es false.
-    // Cambiar a false cuando conectes tu API real (y eliminar createMockJwt de authService.js antes de desplegar).
-    MOCK_AUTH: isLocal && true,
+    // Cambiar a true solo para pruebas locales sin backend
+    MOCK_AUTH: false,
 
     // Sistema global de notificaciones Toast (desactivado por defecto).
     ENABLE_TOAST: false
