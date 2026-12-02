@@ -155,10 +155,9 @@ export default function TopBar({
             if (targetTitle && e.detail?.title !== undefined) {
                 targetTitle.textContent = e.detail.title;
             }
-            if (targetSubtitle) {
-                const nextSubtitle = e.detail?.subtitle ?? '';
-                targetSubtitle.textContent = nextSubtitle;
-                targetSubtitle.hidden = !nextSubtitle;
+            if (targetSubtitle && e.detail?.subtitle !== undefined) {
+                targetSubtitle.textContent = e.detail.subtitle;
+                targetSubtitle.hidden = !e.detail.subtitle;
             }
         });
         isListening = true;
