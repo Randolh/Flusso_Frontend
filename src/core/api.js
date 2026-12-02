@@ -62,7 +62,7 @@ export async function apiRequest(
             const nextQuery = currentPath !== CONFIG.LOGIN_ROUTE
                 ? `?next=${encodeURIComponent(currentPath)}`
                 : '';
-            logout(`${CONFIG.LOGIN_ROUTE}${nextQuery}`);
+            logout(`${CONFIG.LOGIN_ROUTE}${nextQuery}`, { expired: Boolean(token) });
         }
 
         const message = data?.message || data?.error || `Error ${response.status}`;

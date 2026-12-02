@@ -1,13 +1,34 @@
 import { CONFIG } from '../config.js';
-import { getLocal, setLocal, removeLocal } from './storage.js';
+import {
+    getLocal,
+    setLocal,
+    removeLocal,
+    getSession,
+    setSession,
+    removeSession
+} from './storage.js';
 import { emitEvent, onEvent } from './events.js';
 
+const EXPIRED_KEY = 'session_expired';
 let sessionUser = null;
 
 export const getToken = () => getLocal(CONFIG.TOKEN_KEY);
 
 export const setToken = (token) => {
+    removeSession(EXPIRED_KEY);
     setLocal(CONFIG.TOKEN_KEY, token);
+};
+
+export const markSessionExpired = () => {
+    setSession(EXPIRED_KEY, '1');
+};
+
+export const consumeSessionExpired = () => {
+    const expired = getSession(EXPIRED_KEY) === '1';
+    if (expired) {
+        removeSession(EXPIRED_KEY);
+    }
+    return expired;
 };
 
 export const removeToken = () => {
@@ -79,6 +100,7 @@ export const isAuthenticated = () => {
     }
 
     if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) {
+        markSessionExpired();
         removeToken();
         return false;
     }
@@ -100,7 +122,10 @@ export const hasRole = (allowedRoles = []) => {
     return normalizedAllowed.includes(userRole);
 };
 
-export const logout = (redirectPath = '/') => {
+export const logout = (redirectPath = '/', { expired = false } = {}) => {
+    if (expired) {
+        markSessionExpired();
+    }
     removeToken();
     emitEvent('auth:logged-out');
     if (redirectPath) {

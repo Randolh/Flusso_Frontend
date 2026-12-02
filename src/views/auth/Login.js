@@ -2,6 +2,7 @@ import { loadStyle, qs, qsa } from '../../core/dom.js';
 import { CONFIG } from '../../config.js';
 import { isEmail, minLength } from '../../core/validators.js';
 import { emitEvent } from '../../core/events.js';
+import { consumeSessionExpired } from '../../core/auth.js';
 import { login, register } from '../../services/authService.js';
 import { router } from '../../core/router.js';
 import PublicLayout from '../../layouts/PublicLayout.js';
@@ -94,6 +95,10 @@ export default {
         const showFeedback = (message, type = 'error') => {
             emitEvent('toast:show', { message, type });
         };
+
+        if (params.expired === '1' || consumeSessionExpired()) {
+            showFeedback('Tu sesión ha expirado. Inicia sesión nuevamente.', 'warning');
+        }
 
         const setMode = (mode) => {
             const isLogin = mode === 'login';
