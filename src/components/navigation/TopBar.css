@@ -2,36 +2,120 @@
     min-height: var(--topbar-height);
     background-color: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
-    padding: 12px 28px 12px 36px;
+    padding: 14px 28px 14px 36px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
 }
 
-.topbar-left,
-.topbar-right {
+.topbar-left {
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
 }
 
-.topbar-title {
-    font-size: 1.15rem;
+.topbar-title-group {
+    min-width: 0;
+}
+
+.topbar-title-group h1 {
+    font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1.25;
+}
+
+.topbar-subtitle {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.topbar-subtitle[hidden] {
+    display: none;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
 }
 
 .topbar-theme-btn {
     padding: 6px 10px;
 }
 
-.topbar-user {
-    font-size: 0.9rem;
+.topbar .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.topbar .badge-admin {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.topbar .badge-technician {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.topbar .badge-user {
+    background-color: var(--color-surface-alt);
     color: var(--color-text-muted);
+}
+
+.topbar .user-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 4px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background-color: var(--color-surface);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.topbar .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
     .topbar {
-        padding: 0 16px 0 36px;
+        padding: 10px 16px 10px 36px;
+    }
+
+    .topbar-title-group h1 {
+        font-size: 1.1rem;
+    }
+
+    .topbar-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .topbar-user-name {
+        display: none;
+    }
+
+    .topbar .user-pill {
+        padding: 3px;
     }
 }

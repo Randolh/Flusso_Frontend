@@ -29,10 +29,12 @@ export const router = {
     routes: [],
     root: null,
     activeLevels: [],
+    beforeNavigate: null,
 
-    init(routes, root) {
+    init(routes, root, { beforeNavigate } = {}) {
         this.routes = routes;
         this.root = root;
+        this.beforeNavigate = typeof beforeNavigate === 'function' ? beforeNavigate : null;
 
         window.addEventListener('hashchange', () => this.navigate(this.getPath(), false));
 
@@ -121,6 +123,12 @@ export const router = {
             return;
         }
 
+        let forceRemount = false;
+        if (matched.requiresAuth && authed && this.beforeNavigate) {
+            forceRemount = Boolean(await this.beforeNavigate(basePath, matched));
+            if (!isAuthenticated()) return;
+        }
+
         // Guard 2: Ruta con roles especificos
         if (matched.requiresAuth && matched.roles && !hasRole(matched.roles)) {
             this.navigate('/access-denied');
@@ -138,12 +146,14 @@ export const router = {
 
         // Encontrar cuantos niveles padre siguen siendo exactamente iguales
         let commonPrefix = 0;
-        while (
-            commonPrefix < this.activeLevels.length &&
-            commonPrefix < chain.length - 1 &&
-            this.activeLevels[commonPrefix].component === chain[commonPrefix]
-        ) {
-            commonPrefix++;
+        if (!forceRemount) {
+            while (
+                commonPrefix < this.activeLevels.length &&
+                commonPrefix < chain.length - 1 &&
+                this.activeLevels[commonPrefix].component === chain[commonPrefix]
+            ) {
+                commonPrefix++;
+            }
         }
 
         // Desmontar solo los niveles que cambiaron (de adentro hacia afuera)

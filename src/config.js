@@ -26,9 +26,6 @@ export const CONFIG = {
     DEFAULT_AUTH_ROUTE: '/dashboard',
     LOGIN_ROUTE: '/login',
 
-    // Cambiar a true solo para pruebas locales sin backend
-    MOCK_AUTH: false,
-
     // Sistema global de notificaciones Toast
     ENABLE_TOAST: true
 };
