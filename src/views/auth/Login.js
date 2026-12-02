@@ -1,6 +1,6 @@
 import { loadStyle, qs, qsa } from '../../core/dom.js';
 import { CONFIG } from '../../config.js';
-import { isEmail, minLength } from '../../core/validators.js';
+import { isEmail, isRequired, minLength } from '../../core/validators.js';
 import { emitEvent } from '../../core/events.js';
 import { consumeSessionExpired } from '../../core/auth.js';
 import { login, register } from '../../services/authService.js';
@@ -135,8 +135,8 @@ export default {
                     showFeedback('Ingresa un correo electrónico válido.');
                     return;
                 }
-                if (!minLength(password, 4)) {
-                    showFeedback('La contraseña debe tener al menos 4 caracteres.');
+                if (!isRequired(password)) {
+                    showFeedback('Ingresa tu contraseña.');
                     return;
                 }
 
