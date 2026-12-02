@@ -7,7 +7,7 @@ import { initToast } from './components/ui/Toast.js';
 import { CONFIG } from './config.js';
 
 const syncSessionUser = async () => {
-    if (!CONFIG.MOCK_AUTH && isAuthenticated()) {
+    if (isAuthenticated()) {
         try {
             const { changed } = await fetchCurrentUser();
             return changed;
