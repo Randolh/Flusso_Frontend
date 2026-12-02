@@ -17,13 +17,29 @@ export const removeToken = () => {
 
 export const setSessionUser = (user) => {
     if (!user) {
+        const hadUser = Boolean(sessionUser);
         sessionUser = null;
-        return;
+        return hadUser;
     }
-    sessionUser = {
+
+    const prev = sessionUser;
+    const next = {
         ...user,
         role: (user.role || user.rol || '').toUpperCase()
     };
+    sessionUser = next;
+
+    const changed =
+        !prev ||
+        prev.role !== next.role ||
+        (prev.nombre || prev.name || '') !== (next.nombre || next.name || '') ||
+        (prev.email || '') !== (next.email || '');
+
+    if (changed) {
+        emitEvent('auth:user-updated', next);
+    }
+
+    return changed;
 };
 
 /**

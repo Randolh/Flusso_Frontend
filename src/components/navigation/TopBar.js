@@ -125,6 +125,7 @@ export default function TopBar({
     }
 
     const roleBadge = document.createElement('span');
+    roleBadge.id = 'topbarRoleBadge';
     roleBadge.className = `badge ${badgeClass}`;
     roleBadge.textContent = role;
     actionsGroup.appendChild(roleBadge);
@@ -133,10 +134,12 @@ export default function TopBar({
     userPill.className = 'user-pill';
 
     const avatarEl = document.createElement('span');
+    avatarEl.id = 'topbarAvatar';
     avatarEl.className = 'avatar';
     avatarEl.textContent = initials;
 
     const userNameEl = document.createElement('span');
+    userNameEl.id = 'topbarUserName';
     userNameEl.className = 'topbar-user-name';
     userNameEl.textContent = resolvedUser;
 
@@ -158,6 +161,24 @@ export default function TopBar({
             if (targetSubtitle && e.detail?.subtitle !== undefined) {
                 targetSubtitle.textContent = e.detail.subtitle;
                 targetSubtitle.hidden = !e.detail.subtitle;
+            }
+        });
+        onEvent('auth:user-updated', () => {
+            const current = getCurrentUser();
+            const info = resolveUserInfo(current, userLabel, roleLabel);
+            const targetBadge = document.getElementById('topbarRoleBadge');
+            const targetAvatar = document.getElementById('topbarAvatar');
+            const targetName = document.getElementById('topbarUserName');
+
+            if (targetBadge) {
+                targetBadge.className = `badge ${info.badgeClass}`;
+                targetBadge.textContent = info.role;
+            }
+            if (targetAvatar) {
+                targetAvatar.textContent = info.initials;
+            }
+            if (targetName) {
+                targetName.textContent = info.name;
             }
         });
         isListening = true;

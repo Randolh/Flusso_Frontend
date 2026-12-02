@@ -73,6 +73,6 @@ export async function register({ nombre, email, password }) {
 
 export async function fetchCurrentUser() {
     const user = await apiRequest('/users/me', { skipAuthRedirect: false });
-    setSessionUser(user);
-    return user;
+    const changed = setSessionUser(user);
+    return { user, changed };
 }
