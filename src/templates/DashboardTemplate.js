@@ -20,7 +20,12 @@ export default {
                     { path: '/dashboard/my-tickets',   label: 'Mis tickets',            icon: 'fa-solid fa-ticket',      roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
                 ]
             }),
-            topbar: TopBar({ title: 'Dashboard', showToggleBtn: true, showThemeToggle: true }),
+            topbar: TopBar({
+                title: 'Dashboard',
+                subtitle: '',
+                showToggleBtn: true,
+                showThemeToggle: true
+            }),
             content: children,
             footer: footerText
         });
