@@ -14,11 +14,11 @@ export default {
 
         const heading = document.createElement('h3');
         heading.className = 'ui-state-title';
-        heading.textContent = `Bienvenido, ${user?.name || user?.email || 'Usuario'}`;
+        heading.textContent = `Bienvenido, ${user?.nombre || user?.email || 'Usuario'}`;
 
         const info = document.createElement('p');
         info.className = 'ui-state-text';
-        info.textContent = `Rol actual: ${user?.role || 'sin rol'} | DashboardTemplate permanece montado al navegar entre subrutas.`;
+        info.textContent = `Rol actual: ${user?.rol || 'sin rol'} | DashboardTemplate permanece montado al navegar entre subrutas.`;
 
         welcomeCard.appendChild(heading);
         welcomeCard.appendChild(info);
