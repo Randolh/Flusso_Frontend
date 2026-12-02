@@ -18,7 +18,7 @@
 .auth-split-card {
     width: 100%;
     max-width: 960px;
-    min-height: 580px;
+    height: 605px;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -149,10 +149,39 @@
     color: var(--color-text-muted);
 }
 
+.auth-forms-viewport {
+    overflow: hidden;
+    width: calc(100% + 8px);
+    margin: 0 -4px;
+}
+
+.auth-forms-track {
+    display: flex;
+    width: 200%;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-forms-track.is-register {
+    transform: translateX(-50%);
+}
+
 .auth-form {
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.auth-forms-track .auth-form {
+    width: 50%;
+    flex-shrink: 0;
+    padding: 0 4px;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.auth-forms-track.is-register #form-login,
+.auth-forms-track:not(.is-register) #form-register {
+    opacity: 0;
 }
 
 .auth-form[hidden] {
@@ -227,7 +256,9 @@
 
     .auth-split-card {
         grid-template-columns: 1fr;
-        min-height: auto;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
         border-radius: var(--radius-md);
     }
 

@@ -51,9 +51,21 @@ export default {
         const panel = document.createElement('div');
         panel.className = 'auth-panel';
 
+        const viewport = document.createElement('div');
+        viewport.className = 'auth-forms-viewport';
+
+        const track = document.createElement('div');
+        track.className = 'auth-forms-track';
+
+        const registerForm = RegisterForm();
+        registerForm.hidden = false;
+
+        track.appendChild(LoginForm());
+        track.appendChild(registerForm);
+        viewport.appendChild(track);
+
         panel.appendChild(buildAuthTabs());
-        panel.appendChild(LoginForm());
-        panel.appendChild(RegisterForm());
+        panel.appendChild(viewport);
 
         card.appendChild(AuthHero());
         card.appendChild(panel);
@@ -67,6 +79,7 @@ export default {
         const tabs = qsa('.auth-tab', container);
         const switchBtns = qsa('[data-switch]', container);
 
+        const track = qs('.auth-forms-track', container);
         const loginForm = qs('#form-login', container);
         const loginEmail = qs('#login-email', container);
         const loginPassword = qs('#login-password', container);
@@ -84,8 +97,9 @@ export default {
 
         const setMode = (mode) => {
             const isLogin = mode === 'login';
-            loginForm.hidden = !isLogin;
-            regForm.hidden = isLogin;
+            track.classList.toggle('is-register', !isLogin);
+            loginForm.inert = !isLogin;
+            regForm.inert = isLogin;
 
             tabs.forEach((tab) => {
                 const active = tab.dataset.tab === mode;
@@ -93,6 +107,8 @@ export default {
                 tab.setAttribute('aria-selected', String(active));
             });
         };
+
+        setMode('login');
 
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => setMode(tab.dataset.tab), { signal });
