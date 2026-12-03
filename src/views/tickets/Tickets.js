@@ -67,7 +67,7 @@ export default {
 
         return PageContainer({
             title: headerInfo.title,
-            actions: newBtn,
+            actions: [newBtn],
             content: contentWrapper
         });
     },
