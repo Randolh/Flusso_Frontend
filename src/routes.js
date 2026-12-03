@@ -1,6 +1,7 @@
 import Home from './views/public/Home.js';
 import Login from './views/auth/Login.js';
 import Dashboard from './views/dashboard/Dashboard.js';
+import Tickets from './views/tickets/Tickets.js';
 import AccessDenied from './views/errors/AccessDenied.js';
 import NotFound from './views/errors/NotFound.js';
 import DashboardTemplate from './templates/DashboardTemplate.js';
@@ -18,7 +19,8 @@ export const routes = [
             { path: 'roles',        component: Dashboard, roles: ['ADMIN'] },
             { path: 'analytics',    component: Dashboard, roles: ['ADMIN'] },
             { path: 'profile',      component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
-            { path: 'my-tickets',   component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
+            { path: 'tickets',      component: Tickets,   roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
+            { path: 'my-tickets',   component: Tickets,   roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
         ]
     },
     { path: '/access-denied', component: AccessDenied, requiresAuth: false },

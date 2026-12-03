@@ -1,0 +1,93 @@
+.assign-ticket-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    background-color: var(--color-surface-muted, #f8fafc);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.assign-ticket-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.assign-ticket-id {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.assign-ticket-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.assign-ticket-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.assign-ticket-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 14px;
+    padding-top: 8px;
+    border-top: 1px solid var(--color-border);
+}
+
+.assign-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.assign-meta-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--color-text-muted);
+}
+
+.assign-meta-value {
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+}
+
+.assign-meta-value.is-unassigned {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.assign-selection-hint {
+    margin: -4px 0 0;
+    font-size: 0.83rem;
+    color: var(--color-text-muted);
+    line-height: 1.4;
+}
+
+.assign-selection-hint.is-ready {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+@media (max-width: 520px) {
+    .assign-ticket-meta {
+        grid-template-columns: 1fr;
+    }
+}

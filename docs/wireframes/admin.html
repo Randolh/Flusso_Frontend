@@ -12,7 +12,7 @@
 </head>
 <body class="app">
     <div class="wireframe-banner">
-        <span><strong>Wireframe 5a:</strong> Administración (GET /api/users, /technicians, PATCH /users/{id}/role &amp; /tickets/{id}/assign)</span>
+        <span><strong>Wireframe 5a:</strong> Administración (GET /api/users, /technicians y PATCH /api/users/{id}/role)</span>
         <a href="index.html">← Volver al índice de wireframes</a>
     </div>
 
@@ -60,9 +60,6 @@
                         </button>
                         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="technicians">
                             Técnicos
-                        </button>
-                        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="assign">
-                            Asignación de Tickets
                         </button>
                     </div>
 
@@ -217,63 +214,6 @@
                             </table>
                         </div>
                     </div>
-
-                    <!-- Tab 3: Asignación y Reasignación de Tickets -->
-                    <div id="tab-assign" class="tab-panel" hidden>
-                        <div class="admin-header-row">
-                            <div>
-                                <h2 class="card-title">Asignación y Reasignación de Tickets</h2>
-                                <p class="form-hint">Asigna tickets en estado ABIERTA o reasigna en estado ASIGNADA (PATCH /api/tickets/{id}/assign).</p>
-                            </div>
-                        </div>
-
-                        <div class="table-responsive">
-                            <table class="data-table">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Título</th>
-                                        <th>Prioridad</th>
-                                        <th>Estado</th>
-                                        <th>Técnico</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="ticket-id">#TK-1032</td>
-                                        <td>Falla en teclado de laptop asignada</td>
-                                        <td><span class="badge badge-critica">CRITICA</span></td>
-                                        <td><span class="badge badge-abierta">ABIERTA</span></td>
-                                        <td>
-                                            <div class="assign-inline">
-                                                <select class="form-control" aria-label="Seleccionar técnico para #TK-1032">
-                                                    <option value="">Seleccionar técnico...</option>
-                                                    <option value="2">José Ramírez</option>
-                                                    <option value="3">Ana Vásquez</option>
-                                                </select>
-                                                <button type="button" class="btn btn-primary btn-sm">Asignar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="ticket-id">#TK-1039</td>
-                                        <td>Error al generar reporte mensual</td>
-                                        <td><span class="badge badge-media">MEDIA</span></td>
-                                        <td><span class="badge badge-asignada">ASIGNADA</span></td>
-                                        <td>
-                                            <div class="assign-inline">
-                                                <select class="form-control" aria-label="Reasignar técnico para #TK-1039">
-                                                    <option value="2" selected>José Ramírez</option>
-                                                    <option value="3">Ana Vásquez</option>
-                                                </select>
-                                                <button type="button" class="btn btn-secondary btn-sm">Reasignar</button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
                 </section>
             </main>
         </div>
@@ -283,8 +223,7 @@
         const tabBtns = document.querySelectorAll('.tab-btn');
         const panels = {
             users: document.getElementById('tab-users'),
-            technicians: document.getElementById('tab-technicians'),
-            assign: document.getElementById('tab-assign')
+            technicians: document.getElementById('tab-technicians')
         };
 
         tabBtns.forEach((btn) => {
