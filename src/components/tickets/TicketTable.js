@@ -49,14 +49,24 @@ export default function TicketTable({
     const thead = document.createElement('thead');
     const headRow = document.createElement('tr');
 
-    const columns = ['ID', 'Título'];
-    if (showRequester) columns.push('Solicitante');
-    if (showTechnician) columns.push('Técnico');
-    columns.push('Categoría', 'Prioridad', 'Estado', 'Creación', 'Acciones');
+    const columns = [
+        { label: 'ID', cls: 'col-id' },
+        { label: 'Título', cls: 'col-title' }
+    ];
+    if (showRequester) columns.push({ label: 'Solicitante', cls: 'col-requester' });
+    if (showTechnician) columns.push({ label: 'Técnico', cls: 'col-technician' });
+    columns.push(
+        { label: 'Categoría', cls: 'col-category' },
+        { label: 'Prioridad', cls: 'col-priority' },
+        { label: 'Estado', cls: 'col-status' },
+        { label: 'Creación', cls: 'col-date' },
+        { label: 'Acciones', cls: 'col-actions' }
+    );
 
     columns.forEach((col) => {
         const th = document.createElement('th');
-        th.textContent = col;
+        th.className = col.cls;
+        th.textContent = col.label;
         headRow.appendChild(th);
     });
     thead.appendChild(headRow);
@@ -68,12 +78,12 @@ export default function TicketTable({
         const tr = document.createElement('tr');
 
         const idCell = document.createElement('td');
-        idCell.className = 'ticket-id';
+        idCell.className = 'ticket-id col-id';
         idCell.textContent = `#TK-${ticket.id}`;
         tr.appendChild(idCell);
 
         const titleCell = document.createElement('td');
-        titleCell.className = 'ticket-title-cell';
+        titleCell.className = 'ticket-title-cell col-title';
         const titleText = document.createElement('span');
         titleText.className = 'ticket-title-text';
         titleText.textContent = ticket.titulo;
@@ -83,33 +93,40 @@ export default function TicketTable({
 
         if (showRequester) {
             const reqCell = document.createElement('td');
+            reqCell.className = 'col-requester';
             reqCell.textContent = ticket.nombreSolicitante || '—';
             tr.appendChild(reqCell);
         }
 
         if (showTechnician) {
             const techCell = document.createElement('td');
+            techCell.className = 'col-technician';
             techCell.textContent = ticket.nombreTecnico || 'Sin asignar';
             tr.appendChild(techCell);
         }
 
         const catCell = document.createElement('td');
+        catCell.className = 'col-category';
         catCell.textContent = ticket.categoria;
         tr.appendChild(catCell);
 
         const prioCell = document.createElement('td');
+        prioCell.className = 'col-priority';
         prioCell.appendChild(Badge({ text: ticket.prioridad }));
         tr.appendChild(prioCell);
 
         const statusCell = document.createElement('td');
+        statusCell.className = 'col-status';
         statusCell.appendChild(Badge({ text: ticket.estado }));
         tr.appendChild(statusCell);
 
         const dateCell = document.createElement('td');
+        dateCell.className = 'col-date';
         dateCell.textContent = formatDate(ticket.fechaCreacion);
         tr.appendChild(dateCell);
 
         const actionsCell = document.createElement('td');
+        actionsCell.className = 'col-actions';
         const actionGroup = document.createElement('div');
         actionGroup.className = 'action-group';
 

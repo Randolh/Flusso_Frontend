@@ -11,12 +11,27 @@
 
 @media (max-width: 1080px) {
     .filters-bar {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .filters-bar .form-group:first-child {
+        grid-column: 1 / -1;
     }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
+    .filters-card {
+        margin-bottom: 14px;
+        padding: 14px;
+    }
+
     .filters-bar {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .filters-bar .form-group:first-child,
+    .filters-bar button[type="reset"] {
+        grid-column: 1 / -1;
     }
 }

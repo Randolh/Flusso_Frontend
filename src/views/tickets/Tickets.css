@@ -21,3 +21,17 @@
     display: flex;
     flex-direction: column;
 }
+
+@media (max-width: 640px) {
+    .tickets-toolbar {
+        margin-bottom: 12px;
+    }
+
+    .tickets-toolbar .btn {
+        width: 100%;
+    }
+
+    .tickets-card {
+        padding: 14px;
+    }
+}
