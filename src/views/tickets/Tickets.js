@@ -2,7 +2,6 @@ import { loadStyle } from '../../core/dom.js';
 import { getCurrentUser } from '../../core/auth.js';
 import { emitEvent } from '../../core/events.js';
 import { listarTickets } from '../../services/ticketService.js';
-import PageContainer from '../../components/containers/PageContainer.js';
 import Icon from '../../components/ui/Icon.js';
 import Pagination from '../../components/ui/Pagination.js';
 import { Loader, EmptyState, ErrorState } from '../../components/ui/StateViews.js';
@@ -40,17 +39,28 @@ export default {
     render() {
         const user = getCurrentUser();
         const role = String(user?.role || user?.rol || 'USER').toUpperCase();
-        const headerInfo = ROLE_HEADER[role] || ROLE_HEADER.USER;
 
-        const newBtn = document.createElement('button');
-        newBtn.type = 'button';
-        newBtn.id = 'btn-open-ticket-modal';
-        newBtn.className = 'btn btn-primary';
-        newBtn.appendChild(Icon({ name: 'fa-solid fa-plus', size: 14 }));
+        const contentWrapper = document.createElement('div');
+        contentWrapper.id = 'tickets-view-body';
+        contentWrapper.className = 'tickets-page';
 
-        const newBtnText = document.createElement('span');
-        newBtnText.textContent = 'Nuevo Ticket';
-        newBtn.appendChild(newBtnText);
+        if (role === 'USER') {
+            const toolbar = document.createElement('div');
+            toolbar.className = 'tickets-toolbar';
+
+            const newBtn = document.createElement('button');
+            newBtn.type = 'button';
+            newBtn.id = 'btn-open-ticket-modal';
+            newBtn.className = 'btn btn-primary';
+            newBtn.appendChild(Icon({ name: 'fa-solid fa-plus', size: 14 }));
+
+            const newBtnText = document.createElement('span');
+            newBtnText.textContent = 'Nuevo Ticket';
+            newBtn.appendChild(newBtnText);
+
+            toolbar.appendChild(newBtn);
+            contentWrapper.appendChild(toolbar);
+        }
 
         const listCard = document.createElement('section');
         listCard.className = 'tickets-card';
@@ -61,15 +71,8 @@ export default {
         listSlot.className = 'tickets-list-container';
         listCard.appendChild(listSlot);
 
-        const contentWrapper = document.createElement('div');
-        contentWrapper.id = 'tickets-view-body';
         contentWrapper.appendChild(listCard);
-
-        return PageContainer({
-            title: headerInfo.title,
-            actions: [newBtn],
-            content: [contentWrapper]
-        });
+        return contentWrapper;
     },
 
     mount(container, params, signal) {
@@ -126,7 +129,10 @@ export default {
                     listSlot.replaceChildren(
                         EmptyState({
                             title: 'No se encontraron tickets',
-                            message: 'Prueba ajustando los filtros o crea un nuevo ticket.'
+                            message:
+                                role === 'USER'
+                                    ? 'Prueba ajustando los filtros o crea un nuevo ticket.'
+                                    : 'No hay tickets que coincidan con los filtros actuales.'
                         })
                     );
                     return;
@@ -176,12 +182,14 @@ export default {
             onSaved: loadTickets
         });
 
-        bodyEl.insertBefore(filters.element, bodyEl.firstChild);
+        bodyEl.insertBefore(filters.element, listSlot.parentElement);
         bodyEl.appendChild(formModal.element);
 
-        openModalBtn.addEventListener('click', () => formModal.openForCreate(), { signal });
+        if (openModalBtn) {
+            openModalBtn.addEventListener('click', () => formModal.openForCreate(), { signal });
+        }
 
-        if (params?.new === '1') {
+        if (role === 'USER' && params?.new === '1') {
             formModal.openForCreate();
         }
 
