@@ -17,3 +17,10 @@ export function actualizarTicket(id, { titulo, descripcion, categoria, prioridad
         body: JSON.stringify({ titulo, descripcion, categoria, prioridad })
     });
 }
+
+export function asignarTecnico(id, tecnicoId) {
+    return apiRequest(`/tickets/${id}/assign`, {
+        method: 'PATCH',
+        body: JSON.stringify({ tecnicoId })
+    });
+}

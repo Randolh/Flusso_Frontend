@@ -24,10 +24,17 @@ function canEditTicket(ticket, currentUser) {
     return isOwner && isOpenUnassigned;
 }
 
+function canAssignTicket(ticket, role) {
+    if (role !== 'ADMIN' || !ticket) return false;
+    const status = String(ticket.estado).toUpperCase();
+    return status === 'ABIERTA' || status === 'ASIGNADA';
+}
+
 export default function TicketTable({
     tickets = [],
     currentUser = null,
-    onEdit
+    onEdit,
+    onAssign
 } = {}) {
     const role = String(currentUser?.role || currentUser?.rol || 'USER').toUpperCase();
     const showRequester = role === 'ADMIN' || role === 'TECHNICIAN';
@@ -121,6 +128,28 @@ export default function TicketTable({
             editBtn.appendChild(Icon({ name: 'fa-solid fa-pen-to-square', size: 14 }));
             editBtn.addEventListener('click', () => onEdit?.(ticket));
             actionGroup.appendChild(editBtn);
+        }
+
+        if (canAssignTicket(ticket, role)) {
+            const hasTech = ticket.tecnicoAsignadoId != null;
+            const assignBtn = document.createElement('button');
+            assignBtn.type = 'button';
+            assignBtn.className = 'icon-btn';
+            assignBtn.setAttribute(
+                'aria-label',
+                hasTech
+                    ? `Reasignar técnico al ticket #TK-${ticket.id}`
+                    : `Asignar técnico al ticket #TK-${ticket.id}`
+            );
+            assignBtn.title = hasTech ? 'Reasignar técnico' : 'Asignar técnico';
+            assignBtn.appendChild(
+                Icon({
+                    name: hasTech ? 'fa-solid fa-user-pen' : 'fa-solid fa-user-plus',
+                    size: 14
+                })
+            );
+            assignBtn.addEventListener('click', () => onAssign?.(ticket));
+            actionGroup.appendChild(assignBtn);
         }
 
         actionsCell.appendChild(actionGroup);

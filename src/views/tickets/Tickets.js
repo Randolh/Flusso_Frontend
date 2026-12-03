@@ -8,6 +8,7 @@ import { Loader, EmptyState, ErrorState } from '../../components/ui/StateViews.j
 import TicketFilters from '../../components/tickets/TicketFilters.js';
 import TicketTable from '../../components/tickets/TicketTable.js';
 import TicketFormModal from '../../components/tickets/TicketFormModal.js';
+import AssignTechnicianModal from '../../components/tickets/AssignTechnicianModal.js';
 
 loadStyle(new URL('./Tickets.css', import.meta.url).href);
 
@@ -141,7 +142,8 @@ export default {
                 const tableEl = TicketTable({
                     tickets: items,
                     currentUser,
-                    onEdit: (ticket) => formModal.openForEdit(ticket)
+                    onEdit: (ticket) => formModal.openForEdit(ticket),
+                    onAssign: (ticket) => assignModal?.openForTicket(ticket)
                 });
 
                 const paginationEl = Pagination({
@@ -182,8 +184,19 @@ export default {
             onSaved: loadTickets
         });
 
+        const assignModal =
+            role === 'ADMIN'
+                ? AssignTechnicianModal({
+                      signal,
+                      onAssigned: loadTickets
+                  })
+                : null;
+
         bodyEl.insertBefore(filters.element, listSlot.parentElement);
         bodyEl.appendChild(formModal.element);
+        if (assignModal) {
+            bodyEl.appendChild(assignModal.element);
+        }
 
         if (openModalBtn) {
             openModalBtn.addEventListener('click', () => formModal.openForCreate(), { signal });
