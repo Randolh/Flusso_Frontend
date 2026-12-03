@@ -1,0 +1,22 @@
+.filters-card {
+    margin-bottom: 20px;
+}
+
+.filters-bar {
+    display: grid;
+    grid-template-columns: 2fr repeat(4, minmax(130px, 1fr)) auto;
+    gap: 12px;
+    align-items: end;
+}
+
+@media (max-width: 1080px) {
+    .filters-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .filters-bar {
+        grid-template-columns: 1fr;
+    }
+}
