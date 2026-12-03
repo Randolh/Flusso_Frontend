@@ -1,4 +1,5 @@
 import { loadStyle } from '../../core/dom.js';
+import { formatDate } from '../../core/formatters.js';
 import { emitEvent } from '../../core/events.js';
 import { listarTecnicos } from '../../services/userService.js';
 import { asignarTecnico } from '../../services/ticketService.js';
@@ -8,17 +9,6 @@ import FormField from '../ui/FormField.js';
 
 loadStyle(new URL('./TicketFormModal.css', import.meta.url).href);
 loadStyle(new URL('./AssignTechnicianModal.css', import.meta.url).href);
-
-function formatDate(isoString) {
-    if (!isoString) return '—';
-    const date = new Date(isoString);
-    if (Number.isNaN(date.getTime())) return isoString;
-    return date.toLocaleDateString('es-ES', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
-    });
-}
 
 function createMetaItem(label, value, { muted = false } = {}) {
     const item = document.createElement('div');
