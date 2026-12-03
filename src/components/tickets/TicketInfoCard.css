@@ -1,0 +1,66 @@
+.ticket-info-card .card-header {
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.ticket-info-card .card-title {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 12px;
+    font-size: 0.9rem;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.info-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-label {
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.info-value {
+    color: var(--color-text);
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.info-value.is-muted {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.info-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+@media (max-width: 960px) {
+    .info-row {
+        grid-template-columns: 130px 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .info-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}

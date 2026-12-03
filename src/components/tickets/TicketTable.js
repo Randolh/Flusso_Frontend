@@ -1,34 +1,11 @@
 import { loadStyle } from '../../core/dom.js';
+import { formatDate } from '../../core/formatters.js';
+import { getUserRole, canEditTicket, canAssignTicket } from '../../core/ticketPermissions.js';
 import Badge from '../ui/Badge.js';
 import Icon from '../ui/Icon.js';
 import Link from '../ui/Link.js';
 
 loadStyle(new URL('./TicketTable.css', import.meta.url).href);
-
-function formatDate(isoString) {
-    if (!isoString) return '—';
-    const date = new Date(isoString);
-    if (Number.isNaN(date.getTime())) return isoString;
-    return date.toLocaleDateString('es-ES', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric'
-    });
-}
-
-function canEditTicket(ticket, currentUser) {
-    if (!currentUser || !ticket) return false;
-    const isOwner = Number(ticket.usuarioSolicitanteId) === Number(currentUser.id);
-    const isOpenUnassigned =
-        String(ticket.estado).toUpperCase() === 'ABIERTA' && ticket.tecnicoAsignadoId == null;
-    return isOwner && isOpenUnassigned;
-}
-
-function canAssignTicket(ticket, role) {
-    if (role !== 'ADMIN' || !ticket) return false;
-    const status = String(ticket.estado).toUpperCase();
-    return status === 'ABIERTA' || status === 'ASIGNADA';
-}
 
 export default function TicketTable({
     tickets = [],
@@ -36,7 +13,7 @@ export default function TicketTable({
     onEdit,
     onAssign
 } = {}) {
-    const role = String(currentUser?.role || currentUser?.rol || 'USER').toUpperCase();
+    const role = getUserRole(currentUser);
     const showRequester = role === 'ADMIN' || role === 'TECHNICIAN';
     const showTechnician = role === 'ADMIN';
 

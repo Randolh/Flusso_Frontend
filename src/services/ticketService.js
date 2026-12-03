@@ -24,3 +24,29 @@ export function asignarTecnico(id, tecnicoId) {
         body: JSON.stringify({ tecnicoId })
     });
 }
+
+export function obtenerTicket(id, signal) {
+    return apiRequest(`/tickets/${id}`, { signal });
+}
+
+export function cambiarEstadoTicket(id, estado) {
+    return apiRequest(`/tickets/${id}/status`, {
+        method: 'PATCH',
+        body: JSON.stringify({ estado })
+    });
+}
+
+export function listarComentariosTicket(id, signal) {
+    return apiRequest(`/tickets/${id}/comments`, { signal });
+}
+
+export function crearComentarioTicket(id, contenido) {
+    return apiRequest(`/tickets/${id}/comments`, {
+        method: 'POST',
+        body: JSON.stringify({ contenido })
+    });
+}
+
+export function listarHistorialTicket(id, signal) {
+    return apiRequest(`/tickets/${id}/history`, { signal });
+}
