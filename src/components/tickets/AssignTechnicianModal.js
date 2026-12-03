@@ -2,21 +2,52 @@ import { loadStyle } from '../../core/dom.js';
 import { emitEvent } from '../../core/events.js';
 import { listarTecnicos } from '../../services/userService.js';
 import { asignarTecnico } from '../../services/ticketService.js';
+import Badge from '../ui/Badge.js';
 import Modal from '../ui/Modal.js';
 import FormField from '../ui/FormField.js';
 
 loadStyle(new URL('./TicketFormModal.css', import.meta.url).href);
+loadStyle(new URL('./AssignTechnicianModal.css', import.meta.url).href);
+
+function formatDate(isoString) {
+    if (!isoString) return '—';
+    const date = new Date(isoString);
+    if (Number.isNaN(date.getTime())) return isoString;
+    return date.toLocaleDateString('es-ES', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+    });
+}
+
+function createMetaItem(label, value, { muted = false } = {}) {
+    const item = document.createElement('div');
+    item.className = 'assign-meta-item';
+
+    const labelEl = document.createElement('span');
+    labelEl.className = 'assign-meta-label';
+    labelEl.textContent = label;
+
+    const valueEl = document.createElement('span');
+    valueEl.className = muted ? 'assign-meta-value is-unassigned' : 'assign-meta-value';
+    valueEl.textContent = value;
+
+    item.appendChild(labelEl);
+    item.appendChild(valueEl);
+    return item;
+}
 
 export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
     let currentTicket = null;
     let loadController = null;
+    let loadedTechnicians = [];
 
     const form = document.createElement('form');
     form.className = 'modal-form';
     form.noValidate = true;
 
-    const ticketInfo = document.createElement('p');
-    ticketInfo.className = 'form-hint';
+    const ticketSummary = document.createElement('div');
+    ticketSummary.className = 'assign-ticket-summary';
 
     const techField = FormField({
         id: 'assign-technician-select',
@@ -25,6 +56,9 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
         options: [{ value: '', label: 'Cargando técnicos...' }],
         required: true
     });
+
+    const selectionHint = document.createElement('p');
+    selectionHint.className = 'assign-selection-hint';
 
     const footer = document.createElement('div');
     footer.className = 'modal-footer';
@@ -42,8 +76,9 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
     footer.appendChild(cancelBtn);
     footer.appendChild(submitBtn);
 
-    form.appendChild(ticketInfo);
+    form.appendChild(ticketSummary);
     form.appendChild(techField.group);
+    form.appendChild(selectionHint);
     form.appendChild(footer);
 
     const modal = Modal({
@@ -52,6 +87,48 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
         content: form,
         signal
     });
+
+    const renderTicketSummary = (ticket) => {
+        ticketSummary.replaceChildren();
+
+        const topRow = document.createElement('div');
+        topRow.className = 'assign-ticket-top';
+
+        const idEl = document.createElement('span');
+        idEl.className = 'assign-ticket-id';
+        idEl.textContent = `#TK-${ticket.id}`;
+
+        const badges = document.createElement('div');
+        badges.className = 'assign-ticket-badges';
+        if (ticket.prioridad) badges.appendChild(Badge({ text: ticket.prioridad }));
+        if (ticket.estado) badges.appendChild(Badge({ text: ticket.estado }));
+
+        topRow.appendChild(idEl);
+        topRow.appendChild(badges);
+
+        const titleEl = document.createElement('p');
+        titleEl.className = 'assign-ticket-title';
+        titleEl.textContent = ticket.titulo || 'Sin título';
+
+        const metaGrid = document.createElement('div');
+        metaGrid.className = 'assign-ticket-meta';
+
+        const hasTech = ticket.tecnicoAsignadoId != null;
+        metaGrid.appendChild(createMetaItem('Solicitante', ticket.nombreSolicitante || '—'));
+        metaGrid.appendChild(createMetaItem('Categoría', ticket.categoria || '—'));
+        metaGrid.appendChild(
+            createMetaItem(
+                'Técnico actual',
+                hasTech ? ticket.nombreTecnico || `Técnico #${ticket.tecnicoAsignadoId}` : 'Sin asignar',
+                { muted: !hasTech }
+            )
+        );
+        metaGrid.appendChild(createMetaItem('Creación', formatDate(ticket.fechaCreacion)));
+
+        ticketSummary.appendChild(topRow);
+        ticketSummary.appendChild(titleEl);
+        ticketSummary.appendChild(metaGrid);
+    };
 
     const populateSelect = (technicians, currentTechId) => {
         const select = techField.control;
@@ -68,7 +145,10 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
         technicians.forEach((tech) => {
             const opt = document.createElement('option');
             opt.value = String(tech.id);
-            opt.textContent = `${tech.nombre} (${tech.email})`;
+            const isCurrent = currentTechId != null && Number(tech.id) === Number(currentTechId);
+            opt.textContent = isCurrent
+                ? `${tech.nombre} (${tech.email}) — Actual`
+                : `${tech.nombre} (${tech.email})`;
             select.appendChild(opt);
         });
 
@@ -77,13 +157,48 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
         }
     };
 
-    const updateActionLabel = () => {
+    const updateSelectionState = () => {
         if (!currentTicket) return;
         const hadTechnician = currentTicket.tecnicoAsignadoId != null;
         submitBtn.textContent = hadTechnician ? 'Reasignar' : 'Asignar';
+
+        const selectedId = techField.control.value;
+        selectionHint.className = 'assign-selection-hint';
+
+        if (techField.control.disabled) {
+            selectionHint.textContent = 'Cargando lista de técnicos activos...';
+            return;
+        }
+
+        if (!selectedId) {
+            selectionHint.textContent = hadTechnician
+                ? 'Selecciona un nuevo técnico activo para reasignar este ticket.'
+                : 'Selecciona un técnico activo para asignarlo a este ticket.';
+            submitBtn.disabled = true;
+            return;
+        }
+
+        const isSameTech =
+            hadTechnician && Number(selectedId) === Number(currentTicket.tecnicoAsignadoId);
+
+        if (isSameTech) {
+            selectionHint.textContent =
+                'Este técnico ya está asignado actualmente. Elige otro de la lista para reasignar.';
+            submitBtn.disabled = true;
+            return;
+        }
+
+        const selectedTech = loadedTechnicians.find((t) => String(t.id) === String(selectedId));
+        const targetLabel = selectedTech ? selectedTech.nombre : `Técnico #${selectedId}`;
+
+        selectionHint.className = 'assign-selection-hint is-ready';
+        selectionHint.textContent = hadTechnician
+            ? `Se reasignará de ${currentTicket.nombreTecnico || 'técnico actual'} a ${targetLabel}.`
+            : `Se asignará a ${targetLabel} y el ticket pasará a estado ASIGNADA.`;
+        submitBtn.disabled = false;
     };
 
-    techField.control.addEventListener('change', updateActionLabel, { signal });
+    techField.control.addEventListener('change', updateSelectionState, { signal });
     cancelBtn.addEventListener('click', () => modal.close(), { signal });
 
     if (signal) {
@@ -138,7 +253,7 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
                 });
             } finally {
                 submitBtn.disabled = false;
-                updateActionLabel();
+                updateSelectionState();
             }
         },
         { signal }
@@ -148,15 +263,14 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
         element: modal.element,
         openForTicket: async (ticket) => {
             currentTicket = ticket;
+            loadedTechnicians = [];
             const hadTechnician = ticket.tecnicoAsignadoId != null;
-            ticketInfo.textContent = hadTechnician
-                ? `Ticket #TK-${ticket.id}: ${ticket.titulo} (Actual: ${ticket.nombreTecnico || 'Asignado'})`
-                : `Ticket #TK-${ticket.id}: ${ticket.titulo}`;
 
-            updateActionLabel();
+            renderTicketSummary(ticket);
             techField.control.disabled = true;
             submitBtn.disabled = true;
             populateSelect([], null);
+            updateSelectionState();
             modal.open(hadTechnician ? `Reasignar Técnico — #TK-${ticket.id}` : `Asignar Técnico — #TK-${ticket.id}`);
 
             loadController?.abort();
@@ -164,9 +278,10 @@ export default function AssignTechnicianModal({ onAssigned, signal } = {}) {
 
             try {
                 const technicians = await listarTecnicos(loadController.signal);
-                populateSelect(Array.isArray(technicians) ? technicians : [], ticket.tecnicoAsignadoId);
+                loadedTechnicians = Array.isArray(technicians) ? technicians : [];
+                populateSelect(loadedTechnicians, ticket.tecnicoAsignadoId);
                 techField.control.disabled = false;
-                submitBtn.disabled = false;
+                updateSelectionState();
                 techField.control.focus();
             } catch (err) {
                 if (err.name === 'AbortError') return;
