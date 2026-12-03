@@ -74,7 +74,11 @@ export default function TicketTable({
 
         const titleCell = document.createElement('td');
         titleCell.className = 'ticket-title-cell';
-        titleCell.textContent = ticket.titulo;
+        const titleText = document.createElement('span');
+        titleText.className = 'ticket-title-text';
+        titleText.textContent = ticket.titulo;
+        titleText.title = ticket.titulo || '';
+        titleCell.appendChild(titleText);
         tr.appendChild(titleCell);
 
         if (showRequester) {

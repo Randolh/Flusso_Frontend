@@ -39,8 +39,16 @@
 }
 
 .ticket-title-cell {
-    max-width: 300px;
+    max-width: 280px;
     font-weight: 500;
+}
+
+.ticket-title-text {
+    display: block;
+    max-width: 280px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .action-group {
