@@ -114,7 +114,7 @@ export default {
                 TicketDetailHeader({
                     ticket,
                     currentUser,
-                    onEdit: (t) => ticketFormModal?.openEdit(t),
+                    onEdit: (t) => ticketFormModal?.openForEdit(t),
                     onAssign: (t) => assignModal?.openForTicket(t),
                     onChangeStatus: handleChangeStatus
                 })
