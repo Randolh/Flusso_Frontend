@@ -76,25 +76,21 @@
     background-color: var(--color-primary-soft);
 }
 
-/* Tablet: oculta columnas secundarias (categoría y fecha) y compacta celdas */
+/* Tablet: oculta título, categoría y fecha y compacta celdas */
 @media (max-width: 1024px) {
     .data-table th,
     .data-table td {
         padding: 10px 10px;
     }
 
+    .col-title,
     .col-category,
     .col-date {
         display: none;
     }
-
-    .ticket-title-cell,
-    .ticket-title-text {
-        max-width: 210px;
-    }
 }
 
-/* Móvil: deja solo ID, Título, Estado y Acciones para evitar scroll horizontal */
+/* Móvil: deja solo ID, Estado y Acciones para evitar scroll horizontal */
 @media (max-width: 640px) {
     .data-table {
         font-size: 0.82rem;
@@ -109,10 +105,5 @@
     .col-technician,
     .col-priority {
         display: none;
-    }
-
-    .ticket-title-cell,
-    .ticket-title-text {
-        max-width: 135px;
     }
 }
