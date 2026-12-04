@@ -112,7 +112,6 @@ export default {
         refreshBtn.textContent = 'Actualizar';
 
         return PageContainer({
-            title: 'Dashboard',
             actions: [refreshBtn],
             content: [dashboardContent]
         });
