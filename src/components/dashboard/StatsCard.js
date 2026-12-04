@@ -33,7 +33,7 @@ export default function StatsCard({
     iconContainer.appendChild(
         Icon({
             name: ICONS[type],
-            size: 17
+            size: 30
         })
     );
 
