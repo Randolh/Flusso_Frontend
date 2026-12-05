@@ -14,7 +14,6 @@ export default {
                 brand: CONFIG.APP_NAME,
                 items: [
                     { path: '/dashboard',              label: 'Dashboard',              icon: 'fa-solid fa-house' },
-                    { path: '/dashboard/technician',   label: 'Mi Dashboard',           icon: 'fa-solid fa-house',       roles: ['TECHNICIAN'] },
                     { path: '/dashboard/users/create', label: 'Crear usuarios',         icon: 'fa-solid fa-user-plus',   roles: ['ADMIN'] },
                     { path: '/dashboard/roles',        label: 'Cambiar roles',          icon: 'fa-solid fa-user-shield', roles: ['ADMIN'] },
                     { path: '/dashboard/analytics',    label: 'Estadisticas avanzadas', icon: 'fa-solid fa-chart-line',  roles: ['ADMIN'] },
