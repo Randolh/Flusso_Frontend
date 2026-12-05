@@ -1,0 +1,61 @@
+
+.admin-welcome {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+
+.admin-welcome h2 {
+    color: var(--color-text);
+    font-size: 1.25rem;
+    margin: 0 0 8px;
+}
+
+.admin-welcome p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.admin-section {
+    margin-bottom: 28px;
+    min-width: 0;
+}
+
+.admin-section-title {
+    color: var(--color-text);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.admin-kpi-section .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-status-section,
+.admin-resolution-section,
+.admin-technician-section {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .admin-kpi-section .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .admin-welcome {
+        padding: 18px;
+    }
+
+    .admin-kpi-section .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}

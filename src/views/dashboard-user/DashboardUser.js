@@ -53,7 +53,6 @@ export default {
         const dashboardContent = document.createElement('div');
         dashboardContent.id = 'dashboardContent';
         dashboardContent.className = 'dashboard-page';
-
         const welcome = document.createElement('div');
         welcome.className = 'dashboard-welcome';
 
