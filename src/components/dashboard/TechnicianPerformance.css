@@ -1,0 +1,72 @@
+
+.technician-performance {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    min-width: 0;
+}
+
+.technician-performance-header {
+    margin-bottom: 20px;
+}
+
+.technician-performance-header h3 {
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.technician-performance-header p {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.technician-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.technician-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.technician-table th {
+    padding: 13px 14px;
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.technician-table td {
+    padding: 15px 14px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.technician-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.technician-table tbody tr:hover {
+    background-color: var(--color-surface-alt);
+}
+
+.technician-table .technician-name {
+    font-weight: 600;
+}
+
+.technician-table .technician-empty {
+    padding: 30px 14px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
