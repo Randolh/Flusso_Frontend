@@ -3,6 +3,7 @@ import Login from './views/auth/Login.js';
 import Dashboard from './views/dashboard/Dashboard.js';
 import Tickets from './views/tickets/Tickets.js';
 import TicketDetail from './views/tickets/TicketDetail.js';
+import Audit from './views/audit/Audit.js';
 import AccessDenied from './views/errors/AccessDenied.js';
 import NotFound from './views/errors/NotFound.js';
 import DashboardTemplate from './templates/DashboardTemplate.js';
@@ -19,6 +20,7 @@ export const routes = [
             { path: 'users/create', component: Dashboard, roles: ['ADMIN'] },
             { path: 'roles',        component: Dashboard, roles: ['ADMIN'] },
             { path: 'analytics',    component: Dashboard, roles: ['ADMIN'] },
+            { path: 'audit',        component: Audit,     roles: ['ADMIN'] },
             { path: 'profile',      component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'tickets',      component: Tickets,      roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'tickets/:id',  component: TicketDetail, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },

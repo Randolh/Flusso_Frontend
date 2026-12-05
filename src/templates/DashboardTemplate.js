@@ -16,6 +16,7 @@ export default {
                     { path: '/dashboard/users/create', label: 'Crear usuarios',         icon: 'fa-solid fa-user-plus',   roles: ['ADMIN'] },
                     { path: '/dashboard/roles',        label: 'Cambiar roles',          icon: 'fa-solid fa-user-shield', roles: ['ADMIN'] },
                     { path: '/dashboard/analytics',    label: 'Estadisticas avanzadas', icon: 'fa-solid fa-chart-line',  roles: ['ADMIN'] },
+                    { path: '/dashboard/audit',        label: 'Auditoria',              icon: 'fa-solid fa-clipboard-list', roles: ['ADMIN'] },
                     { path: '/dashboard/tickets',      label: 'Tickets',                icon: 'fa-solid fa-ticket',      roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
                     { path: '/dashboard/profile',      label: 'Perfil',                 icon: 'fa-solid fa-user',        roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
                 ]
