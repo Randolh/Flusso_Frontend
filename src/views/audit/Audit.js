@@ -30,7 +30,7 @@ export default {
     mount(container, params, signal) {
         emitEvent('topbar:title', {
             title: 'Bitácora de Auditoría',
-            subtitle: 'Registro inmutable de operaciones administrativas del sistema.'
+            subtitle: 'Historial de acciones y cambios registrados en la plataforma.'
         });
 
         const bodyEl = container.querySelector('#audit-view-body');

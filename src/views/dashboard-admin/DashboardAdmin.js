@@ -217,7 +217,8 @@ export default {
 
     async mount(container, params, signal) {
         emitEvent('topbar:title', {
-            title: 'Dashboard administrativo'
+            title: 'Dashboard administrativo',
+            subtitle: 'Resumen general de soporte, métricas y rendimiento.'
         });
 
         const kpiContent = container.querySelector('#adminKpiContent');
