@@ -73,6 +73,40 @@ function createSection(titleText, slotId, className = '', periodNote = '') {
     return section;
 }
 
+function formatIsoDate(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+}
+
+function getPreviousPeriodParams(queryParams = {}) {
+    if (queryParams.all || !queryParams.from || !queryParams.to) {
+        return null;
+    }
+
+    const [fy, fm, fd] = queryParams.from.split('-').map(Number);
+    const [ty, tm, td] = queryParams.to.split('-').map(Number);
+    const fromDate = new Date(fy, fm - 1, fd);
+    const toDate = new Date(ty, tm - 1, td);
+
+    if (Number.isNaN(fromDate.getTime()) || Number.isNaN(toDate.getTime()) || fromDate > toDate) {
+        return null;
+    }
+
+    const spanDays = Math.round((toDate - fromDate) / 86400000) + 1;
+    const prevTo = new Date(fromDate);
+    prevTo.setDate(prevTo.getDate() - 1);
+
+    const prevFrom = new Date(prevTo);
+    prevFrom.setDate(prevFrom.getDate() - (spanDays - 1));
+
+    return {
+        from: formatIsoDate(prevFrom),
+        to: formatIsoDate(prevTo)
+    };
+}
+
 function renderSectionError(slot, message) {
     slot.replaceChildren(
         EmptyState({
@@ -162,10 +196,18 @@ export default {
             technicianSlot.replaceChildren(Loader('Consultando técnicos...'));
 
             try {
-                const [summaryResult, advancedResult] = await Promise.allSettled([
+                const prevParams = getPreviousPeriodParams(queryParams);
+                const requests = [
                     obtenerResumen(queryParams, reqSignal),
                     obtenerReporteAvanzado(queryParams, reqSignal)
-                ]);
+                ];
+
+                if (prevParams) {
+                    requests.push(obtenerReporteAvanzado(prevParams, reqSignal));
+                }
+
+                const [summaryResult, advancedResult, prevAdvancedResult] =
+                    await Promise.allSettled(requests);
 
                 if (reqSignal.aborted || signal?.aborted) return;
 
@@ -195,9 +237,19 @@ export default {
                         ? reportData.resolucionSemanal
                         : [];
 
+                    let variacionPorcentual = null;
+                    if (prevAdvancedResult?.status === 'fulfilled') {
+                        const prevAvg = Number(prevAdvancedResult.value?.promedioHorasResolucion) || 0;
+                        const currAvg = Number(reportData.promedioHorasResolucion) || 0;
+                        if (prevAvg > 0) {
+                            variacionPorcentual = ((currAvg - prevAvg) / prevAvg) * 100;
+                        }
+                    }
+
                     resolutionSlot.replaceChildren(
                         ResolutionStatsChart({
                             promedioHorasResolucion: reportData.promedioHorasResolucion,
+                            variacionPorcentual,
                             datosSemanales: weeklyData
                         })
                     );
