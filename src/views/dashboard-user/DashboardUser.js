@@ -8,45 +8,22 @@ import PageContainer from '../../components/containers/PageContainer.js';
 import { EmptyState, Loader } from '../../components/ui/StateViews.js';
 
 import { fetchCurrentUser } from '../../services/authService.js';
+import { obtenerResumen } from '../../services/reportService.js';
 import { listarTickets } from '../../services/ticketService.js';
 
 import StatsCard from '../../components/dashboard/StatsCard.js';
 import RecentTickets from '../../components/dashboard/RecentTickets.js';
 import TicketStatusChart from '../../components/dashboard/TicketStatusChart.js';
+import DashboardPeriodFilter, {
+    getSummaryParams,
+    adaptSummary
+} from '../../components/dashboard/DashboardPeriodFilter.js';
 
 loadStyle(new URL('./DashboardUser.css', import.meta.url).href);
 
 loadStyle(new URL('../../components/dashboard/StatsCard.css', import.meta.url).href);
 loadStyle(new URL('../../components/dashboard/RecentTickets.css', import.meta.url).href);
 loadStyle(new URL('../../components/dashboard/TicketStatusChart.css', import.meta.url).href);
-
-const STATUS_KEYS = [
-    'ABIERTA',
-    'ASIGNADA',
-    'EN_PROCESO',
-    'RESUELTA',
-    'CERRADA'
-];
-
-
-function calculateStats(tickets = []) {
-    const stats = {
-        total: tickets.length,
-        ABIERTA: 0,
-        ASIGNADA: 0,
-        EN_PROCESO: 0,
-        RESUELTA: 0,
-        CERRADA: 0
-    };
-
-    tickets.forEach((ticket) => {
-        if (STATUS_KEYS.includes(ticket.estado)) {
-            stats[ticket.estado]++;
-        }
-    });
-
-    return stats;
-}
 
 export default {
     render() {
@@ -70,13 +47,18 @@ export default {
 
         welcome.append(heading, description);
 
+        const actions = document.createElement('div');
+        actions.id = 'userDashboardActions';
+        actions.className = 'dashboard-actions';
+
         const refreshBtn = document.createElement('button');
         refreshBtn.type = 'button';
         refreshBtn.id = 'refreshDashboardBtn';
         refreshBtn.className = 'btn btn-primary';
         refreshBtn.textContent = 'Actualizar';
 
-        headerRow.append(welcome, refreshBtn);
+        actions.appendChild(refreshBtn);
+        headerRow.append(welcome, actions);
 
         const statsGrid = document.createElement('div');
         statsGrid.id = 'dashboardStats';
@@ -131,35 +113,40 @@ export default {
         const statsGrid = qs('#dashboardStats', container);
         const recentSlot = qs('#dashboardRecent', container);
         const chartSlot = qs('#dashboardChart', container);
+        const actionsSlot = qs('#userDashboardActions', container);
         const refreshBtn = qs('#refreshDashboardBtn', container);
 
-        async function loadDashboard() {
+        let currentPeriod = 'month';
+
+        const periodFilter = DashboardPeriodFilter({
+            value: currentPeriod,
+            onChange: (nextPeriod) => {
+                currentPeriod = nextPeriod;
+                loadSummary();
+            },
+            signal
+        });
+
+        actionsSlot?.prepend(periodFilter.element);
+
+        async function loadSummary() {
             if (signal?.aborted) return;
 
             statsGrid.replaceChildren(
                 Loader('Cargando estadísticas...')
             );
 
-            recentSlot.replaceChildren(
-                Loader('Cargando tickets...')
-            );
-
             chartSlot.replaceChildren();
 
             try {
-                const pageData = await listarTickets(
-                    {
-                        page: 0,
-                        size: 100,
-                        sort: 'fechaCreacion,desc'
-                    },
+                const response = await obtenerResumen(
+                    getSummaryParams(currentPeriod),
                     signal
                 );
 
                 if (signal?.aborted) return;
 
-                const tickets = pageData?.contenido || [];
-                const stats = calculateStats(tickets);
+                const stats = adaptSummary(response);
 
                 const cards = [
                     {
@@ -198,21 +185,15 @@ export default {
                     ...cards.map((card) => StatsCard(card))
                 );
 
-                recentSlot.replaceChildren(
-                    RecentTickets({ tickets })
-                );
-
-                // Gráfico por estado
                 chartSlot.replaceChildren(
                     TicketStatusChart({ stats })
                 );
-
             } catch (error) {
                 if (error.name === 'AbortError' || signal?.aborted) {
                     return;
                 }
 
-                console.error('Error al cargar Dashboard:', error);
+                console.error('Error al cargar estadísticas:', error);
 
                 statsGrid.replaceChildren(
                     EmptyState({
@@ -221,15 +202,51 @@ export default {
                     })
                 );
 
+                chartSlot.replaceChildren();
+            }
+        }
+
+        async function loadRecentTickets() {
+            if (signal?.aborted) return;
+
+            recentSlot.replaceChildren(
+                Loader('Cargando tickets...')
+            );
+
+            try {
+                const pageData = await listarTickets(
+                    {
+                        page: 0,
+                        size: 5,
+                        sort: 'fechaCreacion,desc'
+                    },
+                    signal
+                );
+
+                if (signal?.aborted) return;
+
+                const tickets = pageData?.contenido || [];
+                recentSlot.replaceChildren(
+                    RecentTickets({ tickets })
+                );
+            } catch (error) {
+                if (error.name === 'AbortError' || signal?.aborted) {
+                    return;
+                }
+
+                console.error('Error al cargar tickets:', error);
+
                 recentSlot.replaceChildren(
                     EmptyState({
                         title: 'No se pudieron cargar los tickets',
                         message: 'Intenta actualizar la página.'
                     })
                 );
-
-                chartSlot.replaceChildren();
             }
+        }
+
+        async function loadDashboard() {
+            await Promise.all([loadSummary(), loadRecentTickets()]);
         }
 
         async function handleRefresh() {
