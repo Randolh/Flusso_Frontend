@@ -10,6 +10,7 @@ import TechnicianPerformance from '../../components/dashboard/TechnicianPerforma
 import { adaptSummary } from '../../components/dashboard/DashboardPeriodFilter.js';
 import AnalyticsFilters from '../../components/analytics/AnalyticsFilters.js';
 import AnalyticsInsights from '../../components/analytics/AnalyticsInsights.js';
+import TechnicianChart from '../../components/analytics/TechnicianChart.js';
 
 import {
     obtenerResumen,
@@ -255,6 +256,9 @@ export default {
                     );
 
                     technicianSlot.replaceChildren(
+                        TechnicianChart({
+                            ticketsPorTecnico: reportData.ticketsPorTecnico
+                        }),
                         TechnicianPerformance({
                             ticketsPorTecnico: reportData.ticketsPorTecnico
                         })
