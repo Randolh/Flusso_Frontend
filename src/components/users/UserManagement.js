@@ -46,12 +46,11 @@ export default function UserManagement(signal) {
 
     const headerActions = crearElemento('div', 'users-header-actions');
     const total = crearElemento('span', 'users-total');
-    const nuevoUsuarioBtn = crearElemento(
-        'button',
-        'users-create-button',
-        '+ Nuevo usuario'
-    );
+    const nuevoUsuarioBtn = crearElemento('button', 'users-create-button');
     nuevoUsuarioBtn.type = 'button';
+    const nuevoUsuarioIcon = crearElemento('i', 'fa-solid fa-user-plus');
+    nuevoUsuarioIcon.setAttribute('aria-hidden', 'true');
+    nuevoUsuarioBtn.append(nuevoUsuarioIcon, document.createTextNode(' Nuevo usuario'));
     headerActions.append(total, nuevoUsuarioBtn);
     header.append(headerInfo, headerActions);
 
