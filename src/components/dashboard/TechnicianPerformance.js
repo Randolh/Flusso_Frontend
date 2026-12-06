@@ -3,6 +3,18 @@ import { loadStyle } from '../../core/dom.js';
 
 loadStyle(new URL('./TechnicianPerformance.css', import.meta.url).href);
 
+// Convierte horas a minutos cuando el promedio es inferior a una hora.
+function formatearTiempo(horas) {
+    const valor = Number(horas) || 0;
+    const minutos = valor * 60;
+
+    if (minutos < 60) {
+        return `${minutos.toFixed(1)} min`;
+    }
+
+    return `${valor.toFixed(1)} h`;
+}
+
 function crearCelda(texto, className = '') {
     const cell = document.createElement('td');
     cell.textContent = texto;
@@ -80,7 +92,7 @@ export default function TechnicianPerformance({
             );
 
             const averageCell = crearCelda(
-                `${Number(tecnico.promedioHorasResolucion).toFixed(1)} h`
+                formatearTiempo(tecnico.promedioHorasResolucion)
             );
 
             row.append(
