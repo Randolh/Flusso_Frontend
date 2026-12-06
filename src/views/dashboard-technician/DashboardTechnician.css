@@ -10,11 +10,27 @@
 
 
 
+.technician-dashboard .dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.technician-dashboard .dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
 .technician-dashboard .dashboard-welcome {
     display: flex;
     flex-direction: column;
     gap: 6px;
     margin-bottom: 2px;
+    min-width: 0;
 }
 
 .technician-dashboard .dashboard-welcome h2 {
@@ -94,6 +110,11 @@
 @media (max-width: 560px) {
     .technician-dashboard {
         gap: 16px;
+    }
+
+    .technician-dashboard .dashboard-header {
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .technician-dashboard .dashboard-welcome h2 {

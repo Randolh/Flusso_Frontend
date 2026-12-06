@@ -22,14 +22,11 @@ export const routes = [
         children: [
             { path: '', component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'gestion-usuarios', component: GestionUsuarios, roles: ['ADMIN'] },
-            { path: 'users/create', component: ComingSoon, roles: ['ADMIN'] },
-            { path: 'roles', component: ComingSoon, roles: ['ADMIN'] },
             { path: 'analytics', component: ComingSoon, roles: ['ADMIN'] },
             { path: 'audit', component: Audit, roles: ['ADMIN'] },
             { path: 'profile', component: Profile, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'tickets', component: Tickets, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
-            { path: 'tickets/:id', component: TicketDetail, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
-            { path: 'my-tickets', component: Tickets, roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
+            { path: 'tickets/:id', component: TicketDetail, roles: ['USER', 'TECHNICIAN', 'ADMIN'] }
         ]
     },
     { path: '/access-denied', component: AccessDenied, requiresAuth: false },

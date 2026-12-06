@@ -96,7 +96,7 @@ export const router = {
         });
     },
 
-    async navigate(path, pushState = true) {
+    async navigate(path, pushState = true, force = false) {
         if (!path) path = '/';
         if (path.startsWith('#')) path = path.slice(1);
 
@@ -123,9 +123,9 @@ export const router = {
             return;
         }
 
-        let forceRemount = false;
+        let forceRemount = Boolean(force);
         if (matched.requiresAuth && authed && this.beforeNavigate) {
-            forceRemount = Boolean(await this.beforeNavigate(basePath, matched));
+            forceRemount = forceRemount || Boolean(await this.beforeNavigate(basePath, matched));
             if (!isAuthenticated()) return;
         }
 
@@ -207,7 +207,7 @@ export const router = {
         this.updateActiveNavLinks(basePath);
     },
 
-    reload() {
-        this.navigate(this.getPath(), false);
+    reload(force = false) {
+        return this.navigate(this.getPath(), false, force);
     }
 };
