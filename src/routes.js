@@ -6,6 +6,8 @@ import ComingSoon from './views/dashboard/ComingSoon.js';
 import Tickets from './views/tickets/Tickets.js';
 import TicketDetail from './views/tickets/TicketDetail.js';
 import GestionUsuarios from './views/gestion-usuarios/GestionUsuarios.js';
+import Audit from './views/audit/Audit.js';
+import Profile from './views/profile/Profile.js';
 import AccessDenied from './views/errors/AccessDenied.js';
 import NotFound from './views/errors/NotFound.js';
 import DashboardTemplate from './templates/DashboardTemplate.js';
@@ -23,7 +25,8 @@ export const routes = [
             { path: 'users/create', component: ComingSoon, roles: ['ADMIN'] },
             { path: 'roles', component: ComingSoon, roles: ['ADMIN'] },
             { path: 'analytics', component: ComingSoon, roles: ['ADMIN'] },
-            { path: 'profile', component: ComingSoon, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
+            { path: 'audit', component: Audit, roles: ['ADMIN'] },
+            { path: 'profile', component: Profile, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'tickets', component: Tickets, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'tickets/:id', component: TicketDetail, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'my-tickets', component: Tickets, roles: ['USER', 'TECHNICIAN', 'ADMIN'] }

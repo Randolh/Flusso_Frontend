@@ -1,0 +1,40 @@
+.audit-table .audit-col-date,
+.audit-table .audit-col-entity {
+    white-space: nowrap;
+}
+
+.audit-table .audit-col-details {
+    min-width: 240px;
+    color: var(--color-text-muted);
+}
+
+.audit-entity-link {
+    text-decoration: none;
+}
+
+.audit-entity-link:hover {
+    text-decoration: underline;
+}
+
+.audit-entity {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Tablet: se oculta el usuario para darle espacio al detalle */
+@media (max-width: 1024px) {
+    .audit-table .audit-col-user {
+        display: none;
+    }
+
+    .audit-table .audit-col-details {
+        min-width: 180px;
+    }
+}
+
+/* Movil: quedan fecha, accion y entidad para evitar scroll horizontal */
+@media (max-width: 640px) {
+    .audit-table .audit-col-details {
+        display: none;
+    }
+}
