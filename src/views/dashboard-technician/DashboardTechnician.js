@@ -54,6 +54,9 @@ export default {
         dashboardContent.id = 'technicianDashboardContent';
         dashboardContent.className = 'dashboard-page technician-dashboard';
 
+        const headerRow = document.createElement('div');
+        headerRow.className = 'dashboard-header';
+
         const welcome = document.createElement('div');
         welcome.className = 'dashboard-welcome';
 
@@ -65,6 +68,14 @@ export default {
             'Consulta tus tickets asignados y da seguimiento a las solicitudes de soporte.';
 
         welcome.append(heading, description);
+
+        const refreshBtn = document.createElement('button');
+        refreshBtn.type = 'button';
+        refreshBtn.id = 'refreshTechnicianDashboardBtn';
+        refreshBtn.className = 'btn btn-primary';
+        refreshBtn.textContent = 'Actualizar';
+
+        headerRow.append(welcome, refreshBtn);
 
         const statsGrid = document.createElement('div');
         statsGrid.id = 'technicianStats';
@@ -100,20 +111,12 @@ export default {
         dashboardGrid.append(recentSection, chartSection);
 
         dashboardContent.append(
-            welcome,
+            headerRow,
             statsGrid,
             dashboardGrid
         );
 
-        const refreshBtn = document.createElement('button');
-        refreshBtn.type = 'button';
-        refreshBtn.id = 'refreshTechnicianDashboardBtn';
-        refreshBtn.className = 'btn btn-primary';
-        refreshBtn.textContent = 'Actualizar';
-
         return PageContainer({
-            title: 'Dashboard',
-            actions: [refreshBtn],
             content: [dashboardContent]
         });
     },

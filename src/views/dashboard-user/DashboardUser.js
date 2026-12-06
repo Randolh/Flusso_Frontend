@@ -53,6 +53,9 @@ export default {
         const dashboardContent = document.createElement('div');
         dashboardContent.id = 'dashboardContent';
         dashboardContent.className = 'dashboard-page';
+        const headerRow = document.createElement('div');
+        headerRow.className = 'dashboard-header';
+
         const welcome = document.createElement('div');
         welcome.className = 'dashboard-welcome';
 
@@ -64,6 +67,14 @@ export default {
             'Aquí puedes consultar el estado de tus solicitudes de soporte.';
 
         welcome.append(heading, description);
+
+        const refreshBtn = document.createElement('button');
+        refreshBtn.type = 'button';
+        refreshBtn.id = 'refreshDashboardBtn';
+        refreshBtn.className = 'btn btn-primary';
+        refreshBtn.textContent = 'Actualizar';
+
+        headerRow.append(welcome, refreshBtn);
 
         const statsGrid = document.createElement('div');
         statsGrid.id = 'dashboardStats';
@@ -99,19 +110,12 @@ export default {
         dashboardGrid.append(recentSection, chartSection);
 
         dashboardContent.append(
-            welcome,
+            headerRow,
             statsGrid,
             dashboardGrid
         );
 
-        const refreshBtn = document.createElement('button');
-        refreshBtn.type = 'button';
-        refreshBtn.id = 'refreshDashboardBtn';
-        refreshBtn.className = 'btn btn-primary';
-        refreshBtn.textContent = 'Actualizar';
-
         return PageContainer({
-            actions: [refreshBtn],
             content: [dashboardContent]
         });
     },

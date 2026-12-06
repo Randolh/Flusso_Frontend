@@ -7,11 +7,19 @@
 }
 
 
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
 .dashboard-welcome {
     display: flex;
     flex-direction: column;
     gap: 6px;
     margin-bottom: 2px;
+    min-width: 0;
 }
 
 .dashboard-welcome h2 {
@@ -89,6 +97,11 @@
 @media (max-width: 560px) {
     .dashboard-page {
         gap: 16px;
+    }
+
+    .dashboard-header {
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
     .dashboard-welcome h2 {
