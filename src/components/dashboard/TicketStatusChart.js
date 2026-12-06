@@ -38,6 +38,24 @@ export default function TicketStatusChart({ stats = {} } = {}) {
     const chart = document.createElement('div');
     chart.className = 'donut-chart';
 
+    if (total > 0) {
+        let currentDeg = 0;
+        const segments = [];
+
+        STATUS_CONFIG.forEach((status) => {
+            const count = stats[status.key] || 0;
+            if (count <= 0) return;
+
+            const sliceDeg = (count / total) * 360;
+            segments.push(`${status.color} ${currentDeg}deg ${currentDeg + sliceDeg}deg`);
+            currentDeg += sliceDeg;
+        });
+
+        chart.style.background = `conic-gradient(${segments.join(', ')})`;
+    } else {
+        chart.style.background = 'var(--color-border)';
+    }
+
     const hole = document.createElement('div');
     hole.className = 'donut-hole';
 
