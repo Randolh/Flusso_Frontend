@@ -1,6 +1,7 @@
 
 import { loadStyle } from '../../core/dom.js';
 import { emitEvent } from '../../core/events.js';
+import Modal from '../ui/Modal.js';
 import {
     listarUsuarios,
     crearUsuario,
@@ -55,7 +56,6 @@ export default function UserManagement(signal) {
     headerActions.append(total, nuevoUsuarioBtn);
     header.append(headerInfo, headerActions);
 
-    const formContainer = crearElemento('div', 'users-form-container');
     const tableWrapper = crearElemento('div', 'users-table-wrapper');
     const table = crearElemento('table', 'users-table');
     const thead = document.createElement('thead');
@@ -76,7 +76,7 @@ export default function UserManagement(signal) {
     thead.appendChild(headerRow);
     table.append(thead, tbody);
     tableWrapper.appendChild(table);
-    container.append(header, formContainer, tableWrapper);
+    container.append(header, tableWrapper);
 
     const mostrarMensaje = (texto, tipo = '') => {
         const toastType = tipo.includes('error') ? 'error' : 'success';
@@ -194,88 +194,98 @@ export default function UserManagement(signal) {
         return row;
     };
 
-    const mostrarFormulario = () => {
-        if (formContainer.childElementCount) {
-            formContainer.replaceChildren();
-            return;
-        }
+    const form = crearElemento('form', 'users-create-form');
+    const nombre = document.createElement('input');
+    nombre.type = 'text';
+    nombre.name = 'nombre';
+    nombre.placeholder = 'Nombre completo';
+    nombre.minLength = 3;
+    nombre.maxLength = 100;
+    nombre.required = true;
 
-        const form = crearElemento('form', 'users-create-form');
-        const title = crearElemento('h3', 'users-form-title', 'Crear nuevo usuario');
-        const nombre = document.createElement('input');
-        nombre.type = 'text';
-        nombre.name = 'nombre';
-        nombre.placeholder = 'Nombre completo';
-        nombre.minLength = 3;
-        nombre.maxLength = 100;
-        nombre.required = true;
+    const email = document.createElement('input');
+    email.type = 'email';
+    email.name = 'email';
+    email.placeholder = 'Correo electrónico';
+    email.maxLength = 150;
+    email.required = true;
 
-        const email = document.createElement('input');
-        email.type = 'email';
-        email.name = 'email';
-        email.placeholder = 'Correo electrónico';
-        email.maxLength = 150;
-        email.required = true;
+    const password = document.createElement('input');
+    password.type = 'password';
+    password.name = 'password';
+    password.placeholder = 'Contraseña inicial (mínimo 8 caracteres)';
+    password.minLength = 8;
+    password.maxLength = 72;
+    password.required = true;
 
-        const password = document.createElement('input');
-        password.type = 'password';
-        password.name = 'password';
-        password.placeholder = 'Contraseña inicial (mínimo 8 caracteres)';
-        password.minLength = 8;
-        password.maxLength = 72;
-        password.required = true;
+    const rol = document.createElement('select');
+    rol.name = 'rol';
+    rol.required = true;
 
-        const rol = document.createElement('select');
-        rol.name = 'rol';
-        rol.required = true;
+    Object.entries(ROLES).forEach(([value, label]) => {
+        const option = crearElemento('option', '', label);
+        option.value = value;
+        rol.appendChild(option);
+    });
 
-        Object.entries(ROLES).forEach(([value, label]) => {
-            const option = crearElemento('option', '', label);
-            option.value = value;
-            rol.appendChild(option);
-        });
+    const actions = crearElemento('div', 'users-form-actions');
+    const cancelar = crearElemento('button', 'users-cancel-button', 'Cancelar');
+    const guardar = crearElemento('button', 'users-create-button', 'Crear usuario');
 
-        const actions = crearElemento('div', 'users-form-actions');
-        const cancelar = crearElemento('button', 'users-cancel-button', 'Cancelar');
-        const guardar = crearElemento('button', 'users-create-button', 'Crear usuario');
+    cancelar.type = 'button';
+    guardar.type = 'submit';
+    actions.append(cancelar, guardar);
 
-        cancelar.type = 'button';
-        guardar.type = 'submit';
-        actions.append(cancelar, guardar);
+    form.append(nombre, email, password, rol, actions);
 
-        form.append(title, nombre, email, password, rol, actions);
-        formContainer.replaceChildren(form);
+    const userModal = Modal({
+        id: 'modal-create-user',
+        title: 'Crear nuevo usuario',
+        content: form,
+        signal
+    });
+    container.appendChild(userModal.element);
 
-        cancelar.addEventListener('click', () => formContainer.replaceChildren());
+    cancelar.addEventListener('click', () => userModal.close());
 
-        form.addEventListener('submit', async event => {
-            event.preventDefault();
-            if (!form.reportValidity()) return;
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
 
-            guardar.disabled = true;
-            guardar.textContent = 'Creando...';
+        guardar.disabled = true;
+        guardar.textContent = 'Creando...';
 
-            const datos = {
-                nombre: nombre.value.trim(),
-                email: email.value.trim(),
-                password: password.value,
-                rol: rol.value
-            };
+        const datos = {
+            nombre: nombre.value.trim(),
+            email: email.value.trim(),
+            password: password.value,
+            rol: rol.value
+        };
 
-            try {
-                await crearUsuario(datos, signal);
-                if (signal?.aborted) return;
+        try {
+            await crearUsuario(datos, signal);
+            if (signal?.aborted) return;
 
-                formContainer.replaceChildren();
-                mostrarMensaje('Usuario creado correctamente.', 'users-message-success');
-                await cargarUsuarios();
-            } catch (error) {
-                if (signal?.aborted) return;
-                mostrarMensaje(error.message || 'No se pudo crear el usuario.', 'users-message-error');
+            form.reset();
+            userModal.close();
+            mostrarMensaje('Usuario creado correctamente.', 'users-message-success');
+            await cargarUsuarios();
+        } catch (error) {
+            if (signal?.aborted) return;
+            mostrarMensaje(error.message || 'No se pudo crear el usuario.', 'users-message-error');
+        } finally {
+            if (!signal?.aborted) {
                 guardar.disabled = false;
                 guardar.textContent = 'Crear usuario';
             }
-        });
+        }
+    });
+
+    const mostrarFormulario = () => {
+        form.reset();
+        guardar.disabled = false;
+        guardar.textContent = 'Crear usuario';
+        userModal.open();
     };
 
     nuevoUsuarioBtn.addEventListener('click', mostrarFormulario);
