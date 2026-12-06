@@ -49,7 +49,7 @@ function adaptarResumen(response) {
 // Obtiene los tickets de la respuesta paginada.
 function obtenerLista(response) {
     if (Array.isArray(response)) return response;
-    if (Array.isArray(response?.content)) return response.content;
+    if (Array.isArray(response?.contenido)) return response.contenido;
     if (Array.isArray(response?.data)) return response.data;
     return [];
 }
