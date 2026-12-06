@@ -6,6 +6,7 @@ import ComingSoon from './views/dashboard/ComingSoon.js';
 import Tickets from './views/tickets/Tickets.js';
 import TicketDetail from './views/tickets/TicketDetail.js';
 import GestionUsuarios from './views/gestion-usuarios/GestionUsuarios.js';
+import Analytics from './views/analytics/Analytics.js';
 import Audit from './views/audit/Audit.js';
 import Profile from './views/profile/Profile.js';
 import AccessDenied from './views/errors/AccessDenied.js';
@@ -22,7 +23,7 @@ export const routes = [
         children: [
             { path: '', component: Dashboard, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'gestion-usuarios', component: GestionUsuarios, roles: ['ADMIN'] },
-            { path: 'analytics', component: ComingSoon, roles: ['ADMIN'] },
+            { path: 'analytics', component: Analytics, roles: ['ADMIN'] },
             { path: 'audit', component: Audit, roles: ['ADMIN'] },
             { path: 'profile', component: Profile, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
             { path: 'tickets', component: Tickets, roles: ['USER', 'TECHNICIAN', 'ADMIN'] },
