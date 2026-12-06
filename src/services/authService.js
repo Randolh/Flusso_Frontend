@@ -14,7 +14,7 @@ export async function login(email, password) {
             id: data.id,
             nombre: data.nombre,
             email: data.email,
-            role: data.rol
+            rol: data.rol
         });
     }
     return data;

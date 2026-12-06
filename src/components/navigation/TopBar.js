@@ -27,10 +27,9 @@ function getInitials(name) {
 
 function resolveUserInfo(user, userLabel, roleLabel) {
     const name =
-        userLabel ?? (user?.name || user?.nombre || user?.email || user?.sub || 'Usuario');
+        userLabel ?? (user?.nombre || user?.email || user?.sub || 'Usuario');
 
-    const rawRole =
-        roleLabel ?? (Array.isArray(user?.roles) ? user.roles[0] : (user?.role || user?.rol || 'USER'));
+    const rawRole = roleLabel ?? (user?.rol || 'USER');
 
     const role = String(rawRole || 'USER').toUpperCase();
     const badgeClass = ROLE_BADGE_MAP[role] || 'badge-user';
