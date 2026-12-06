@@ -11,8 +11,10 @@ import TicketStatusChart from '../../components/dashboard/TicketStatusChart.js';
 import ResolutionStatsChart from '../../components/dashboard/ResolutionStatsChart.js';
 import TechnicianPerformance from '../../components/dashboard/TechnicianPerformance.js';
 
-import { listarTickets } from '../../services/ticketService.js';
-import { listarTecnicos } from '../../services/userService.js';
+import {
+    obtenerResumen,
+    obtenerReporteAvanzado
+} from '../../services/reportService.js';
 
 loadStyle(new URL('./DashboardAdmin.css', import.meta.url).href);
 loadStyle(new URL('../../components/dashboard/StatsCard.css', import.meta.url).href);
@@ -27,31 +29,15 @@ const KPI_CONFIG = [
     { type: 'cerrados', label: 'Cerrados', status: 'CERRADA' }
 ];
 
-function obtenerLista(response) {
-    if (Array.isArray(response)) return response;
-    if (Array.isArray(response?.content)) return response.content;
-    if (Array.isArray(response?.data)) return response.data;
-
-    return [];
-}
-
-function calcularResumen(tickets) {
-    const resumen = {
-        total: tickets.length,
-        ABIERTA: 0,
-        ASIGNADA: 0,
-        EN_PROCESO: 0,
-        RESUELTA: 0,
-        CERRADA: 0
+function adaptarResumen(response) {
+    return {
+        total: response.totalTickets,
+        ABIERTA: response.ticketsAbiertos,
+        ASIGNADA: response.ticketsAsignados,
+        EN_PROCESO: response.ticketsEnProceso,
+        RESUELTA: response.ticketsResueltos,
+        CERRADA: response.ticketsCerrados
     };
-
-    tickets.forEach((ticket) => {
-        if (Object.hasOwn(resumen, ticket.estado) && ticket.estado !== 'total') {
-            resumen[ticket.estado]++;
-        }
-    });
-
-    return resumen;
 }
 
 function crearBienvenida(user) {
@@ -138,7 +124,6 @@ export default {
         ];
 
         return PageContainer({
-            title: 'Dashboard administrativo',
             content
         });
     },
@@ -158,65 +143,52 @@ export default {
         }
 
         const results = await Promise.allSettled([
-            listarTickets({
-                page: 0,
-                size: 100,
-                sort: 'fechaCreacion,desc'
-            }, signal),
-
-            listarTecnicos(signal)
+            obtenerResumen({}, signal),
+            obtenerReporteAvanzado({}, signal)
         ]);
 
         if (signal.aborted) return;
 
-        const [ticketsResult, techniciansResult] = results;
+        const [summaryResult, advancedResult] = results;
 
-        // Procesar tickets
-        if (ticketsResult.status === 'fulfilled') {
-            const tickets = obtenerLista(ticketsResult.value);
-            const resumen = calcularResumen(tickets);
+        // Procesar indicadores generales
+        if (summaryResult.status === 'fulfilled') {
+            const resumen = adaptarResumen(summaryResult.value);
 
             kpiContent.replaceChildren(crearKpis(resumen));
 
             statusContent.replaceChildren(
                 TicketStatusChart({ stats: resumen })
             );
-
-            resolutionContent.replaceChildren(
-                ResolutionStatsChart({ tickets })
-            );
-
-            // Guardamos los tickets para utilizarlos con los técnicos.
-            technicianContent.dataset.ticketsLoaded = 'true';
-            technicianContent._tickets = tickets;
-
         } else {
-            const message = ticketsResult.reason?.message ||
-                'No fue posible consultar los tickets.';
+            const message = summaryResult.reason?.message ||
+                'No fue posible consultar los indicadores generales.';
 
             mostrarError(kpiContent, message);
             mostrarError(statusContent, message);
-            mostrarError(resolutionContent, message);
         }
 
-        // Procesar técnicos
-        if (techniciansResult.status === 'fulfilled') {
-            const technicians = obtenerLista(techniciansResult.value);
-            const tickets = technicianContent._tickets || [];
+        // Procesar estadísticas avanzadas
+        if (advancedResult.status === 'fulfilled') {
+            const reporte = advancedResult.value;
 
-            technicianContent.replaceChildren(
-                TechnicianPerformance({
-                    technicians,
-                    tickets
+            resolutionContent.replaceChildren(
+                ResolutionStatsChart({
+                    promedioHorasResolucion: reporte.promedioHorasResolucion
                 })
             );
 
-        } else {
-            mostrarError(
-                technicianContent,
-                techniciansResult.reason?.message ||
-                'No fue posible consultar los técnicos.'
+            technicianContent.replaceChildren(
+                TechnicianPerformance({
+                    ticketsPorTecnico: reporte.ticketsPorTecnico
+                })
             );
+        } else {
+            const message = advancedResult.reason?.message ||
+                'No fue posible consultar las estadísticas avanzadas.';
+
+            mostrarError(resolutionContent, message);
+            mostrarError(technicianContent, message);
         }
     }
 };
