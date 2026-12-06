@@ -47,6 +47,8 @@ export default function AnalyticsFilters({
     initialPreset = 'month',
     onApply,
     onRefresh,
+    onExportCsv,
+    onPrint,
     signal
 } = {}) {
     let activePreset = initialPreset;
@@ -78,12 +80,26 @@ export default function AnalyticsFilters({
         return btn;
     });
 
+    const topActions = document.createElement('div');
+    topActions.className = 'analytics-top-actions';
+
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.className = 'btn btn-secondary btn-sm';
+    exportBtn.textContent = 'Exportar CSV';
+
+    const printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.className = 'btn btn-secondary btn-sm';
+    printBtn.textContent = 'Imprimir';
+
     const refreshBtn = document.createElement('button');
     refreshBtn.type = 'button';
     refreshBtn.className = 'btn btn-primary btn-sm analytics-refresh-btn';
     refreshBtn.textContent = 'Actualizar';
 
-    topRow.append(presetsGroup, refreshBtn);
+    topActions.append(exportBtn, printBtn, refreshBtn);
+    topRow.append(presetsGroup, topActions);
 
     const form = document.createElement('form');
     form.className = 'analytics-date-form';
@@ -210,6 +226,26 @@ export default function AnalyticsFilters({
         { signal }
     );
 
+    exportBtn.addEventListener(
+        'click',
+        () => {
+            if (typeof onExportCsv === 'function') {
+                onExportCsv();
+            }
+        },
+        { signal }
+    );
+
+    printBtn.addEventListener(
+        'click',
+        () => {
+            if (typeof onPrint === 'function') {
+                onPrint();
+            }
+        },
+        { signal }
+    );
+
     return {
         element: card,
         getParams: () => buildQueryParams(currentRange),
@@ -223,6 +259,7 @@ export default function AnalyticsFilters({
         setLoading: (loading) => {
             refreshBtn.disabled = loading;
             applyBtn.disabled = loading;
+            exportBtn.disabled = loading;
         }
     };
 }

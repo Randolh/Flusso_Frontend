@@ -108,6 +108,53 @@ function getPreviousPeriodParams(queryParams = {}) {
     };
 }
 
+function escapeCsv(value) {
+    const str = String(value ?? '');
+    if (/[",\n]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+}
+
+function downloadAnalyticsCsv({ summary, report, rangeText }) {
+    const rows = [
+        ['Reporte', 'Estadísticas avanzadas'],
+        ['Período', rangeText],
+        [],
+        ['Resumen de tickets', 'Cantidad'],
+        ['Total', summary?.total ?? 0],
+        ['Abiertos', summary?.ABIERTA ?? 0],
+        ['Asignados', summary?.ASIGNADA ?? 0],
+        ['En proceso', summary?.EN_PROCESO ?? 0],
+        ['Resueltos', summary?.RESUELTA ?? 0],
+        ['Cerrados', summary?.CERRADA ?? 0],
+        ['Promedio global de resolución (h)', report?.promedioHorasResolucion ?? 0],
+        [],
+        ['Técnico', 'Asignados', 'Resueltos', 'Promedio resolución (h)']
+    ];
+
+    (report?.ticketsPorTecnico || []).forEach((tech) => {
+        rows.push([
+            tech.nombreTecnico || `Técnico ${tech.tecnicoId}`,
+            tech.cantidadAsignados ?? 0,
+            tech.cantidadResueltos ?? 0,
+            tech.promedioHorasResolucion ?? 0
+        ]);
+    });
+
+    const csvContent = '\uFEFF' + rows.map((row) => row.map(escapeCsv).join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `reporte-estadisticas-${formatIsoDate(new Date())}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+
 function renderSectionError(slot, message) {
     slot.replaceChildren(
         EmptyState({
@@ -175,6 +222,11 @@ export default {
         }
 
         let activeController = null;
+        let latestExportState = {
+            summary: null,
+            report: null,
+            rangeText: 'Mes actual'
+        };
 
         const loadAnalytics = async (queryParams) => {
             if (signal?.aborted) return;
@@ -270,6 +322,19 @@ export default {
                 }
 
                 if (summaryData || reportData) {
+                    const start = summaryResult.status === 'fulfilled'
+                        ? summaryResult.value.fechaInicio
+                        : reportData?.fechaInicio;
+                    const end = summaryResult.status === 'fulfilled'
+                        ? summaryResult.value.fechaFin
+                        : reportData?.fechaFin;
+
+                    latestExportState = {
+                        summary: summaryData,
+                        report: reportData,
+                        rangeText: !start && !end ? 'Histórico completo' : `${start || '—'} a ${end || '—'}`
+                    };
+
                     insightsSlot.replaceChildren(
                         AnalyticsInsights({
                             summary: summaryData || {},
@@ -291,6 +356,21 @@ export default {
             initialPreset: 'month',
             onApply: loadAnalytics,
             onRefresh: loadAnalytics,
+            onExportCsv: () => {
+                if (!latestExportState.summary && !latestExportState.report) {
+                    emitEvent('toast:show', {
+                        message: 'No hay datos cargados para exportar.',
+                        type: 'warning'
+                    });
+                    return;
+                }
+                downloadAnalyticsCsv(latestExportState);
+                emitEvent('toast:show', {
+                    message: 'Reporte CSV descargado.',
+                    type: 'success'
+                });
+            },
+            onPrint: () => window.print(),
             signal
         });
 

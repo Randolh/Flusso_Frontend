@@ -17,6 +17,13 @@
     flex-wrap: wrap;
 }
 
+.analytics-top-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
 .analytics-presets {
     display: inline-flex;
     flex-wrap: wrap;
