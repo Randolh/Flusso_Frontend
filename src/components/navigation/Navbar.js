@@ -17,9 +17,17 @@ export default function Navbar({
     const brandLink = Link({
         to: '/',
         text: brand,
-        icon: 'fa-solid fa-layer-group',
         className: 'navbar-brand'
     });
+
+    const brandLogo = document.createElement('img');
+    brandLogo.src = new URL('../../../favicon.svg', import.meta.url).href;
+    brandLogo.alt = '';
+    brandLogo.className = 'navbar-brand-logo';
+    brandLogo.width = 24;
+    brandLogo.height = 24;
+    brandLink.prepend(brandLogo);
+
     nav.appendChild(brandLink);
 
     const toggleBtn = document.createElement('button');
