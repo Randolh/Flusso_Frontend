@@ -73,15 +73,26 @@ function crearKpis(resumen) {
     return grid;
 }
 
-function crearSeccion(titulo, contenido, className = '') {
+function crearSeccion(titulo, contenido, className = '', periodo = '') {
     const section = document.createElement('section');
     section.className = `admin-section ${className}`.trim();
+
+    const header = document.createElement('div');
+    header.className = 'admin-section-header';
 
     const heading = document.createElement('h2');
     heading.className = 'admin-section-title';
     heading.textContent = titulo;
+    header.appendChild(heading);
 
-    section.append(heading, contenido);
+    if (periodo) {
+        const periodLabel = document.createElement('span');
+        periodLabel.className = 'admin-section-period';
+        periodLabel.textContent = periodo;
+        header.appendChild(periodLabel);
+    }
+
+    section.append(header, contenido);
 
     return section;
 }
@@ -117,10 +128,10 @@ export default {
 
         const content = [
             crearBienvenida(user),
-            crearSeccion('Resumen general', kpiContent, 'admin-kpi-section'),
-            crearSeccion('Distribución de tickets', statusContent, 'admin-status-section'),
-            crearSeccion('Estadísticas de resolución', resolutionContent, 'admin-resolution-section'),
-            crearSeccion('Rendimiento del equipo', technicianContent, 'admin-technician-section')
+            crearSeccion('Resumen general', kpiContent, 'admin-kpi-section', 'Mes actual'),
+            crearSeccion('Distribución de tickets', statusContent, 'admin-status-section', 'Mes actual'),
+            crearSeccion('Estadísticas de resolución', resolutionContent, 'admin-resolution-section', 'Mes actual · Gráfica de esta semana'),
+            crearSeccion('Rendimiento del equipo', technicianContent, 'admin-technician-section', 'Mes actual')
         ];
 
         return PageContainer({
