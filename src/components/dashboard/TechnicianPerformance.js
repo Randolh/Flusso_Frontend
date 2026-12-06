@@ -10,55 +10,8 @@ function crearCelda(texto, className = '') {
     return cell;
 }
 
-function calcularTiempoPromedio(tickets) {
-    const durations = tickets
-        .filter((ticket) => ticket.fechaCreacion && ticket.fechaResolucion)
-        .map((ticket) => {
-            const created = new Date(ticket.fechaCreacion);
-            const resolved = new Date(ticket.fechaResolucion);
-
-            if (
-                Number.isNaN(created.getTime()) ||
-                Number.isNaN(resolved.getTime()) ||
-                resolved < created
-            ) {
-                return null;
-            }
-
-            return (resolved.getTime() - created.getTime()) / 3600000;
-        })
-        .filter((duration) => duration !== null);
-
-    if (!durations.length) return 'Sin datos';
-
-    const average =
-        durations.reduce((sum, duration) => sum + duration, 0) /
-        durations.length;
-
-    return `${average.toFixed(1)} h`;
-}
-
-function obtenerEstadisticas(tecnico, tickets) {
-    const ticketsTecnico = tickets.filter(
-        (ticket) => ticket.tecnicoAsignadoId === tecnico.id
-    );
-
-    const resueltos = ticketsTecnico.filter(
-        (ticket) =>
-            ticket.estado === 'RESUELTA' ||
-            ticket.estado === 'CERRADA'
-    );
-
-    return {
-        asignados: ticketsTecnico.length,
-        resueltos: resueltos.length,
-        tiempoPromedio: calcularTiempoPromedio(resueltos)
-    };
-}
-
 export default function TechnicianPerformance({
-    technicians = [],
-    tickets = []
+    ticketsPorTecnico = []
 } = {}) {
     const container = document.createElement('section');
     container.className = 'technician-performance';
@@ -99,37 +52,35 @@ export default function TechnicianPerformance({
 
     const tbody = document.createElement('tbody');
 
-    if (!technicians.length) {
+    if (!ticketsPorTecnico.length) {
         const row = document.createElement('tr');
         const cell = document.createElement('td');
 
         cell.colSpan = 4;
         cell.className = 'technician-empty';
-        cell.textContent = 'No hay técnicos disponibles.';
+        cell.textContent = 'No hay estadísticas de técnicos disponibles.';
 
         row.appendChild(cell);
         tbody.appendChild(row);
     } else {
-        technicians.forEach((tecnico) => {
-            const stats = obtenerEstadisticas(tecnico, tickets);
-
+        ticketsPorTecnico.forEach((tecnico) => {
             const row = document.createElement('tr');
 
             const nameCell = crearCelda(
-                tecnico.nombre || tecnico.email || `Técnico ${tecnico.id}`,
+                tecnico.nombreTecnico || `Técnico ${tecnico.tecnicoId}`,
                 'technician-name'
             );
 
             const assignedCell = crearCelda(
-                String(stats.asignados)
+                String(tecnico.cantidadAsignados)
             );
 
             const resolvedCell = crearCelda(
-                String(stats.resueltos)
+                String(tecnico.cantidadResueltos)
             );
 
             const averageCell = crearCelda(
-                stats.tiempoPromedio
+                `${Number(tecnico.promedioHorasResolucion).toFixed(1)} h`
             );
 
             row.append(
