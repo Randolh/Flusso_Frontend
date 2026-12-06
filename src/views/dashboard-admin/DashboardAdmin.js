@@ -16,6 +16,8 @@ import {
     obtenerReporteAvanzado
 } from '../../services/reportService.js';
 
+import { listarTickets } from '../../services/ticketService.js';
+
 loadStyle(new URL('./DashboardAdmin.css', import.meta.url).href);
 loadStyle(new URL('../../components/dashboard/StatsCard.css', import.meta.url).href);
 loadStyle(new URL('../../components/dashboard/TicketStatusChart.css', import.meta.url).href);
@@ -29,6 +31,10 @@ const KPI_CONFIG = [
     { type: 'cerrados', label: 'Cerrados', status: 'CERRADA' }
 ];
 
+const DIAS_SEMANA = [
+    'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'
+];
+
 function adaptarResumen(response) {
     return {
         total: response.totalTickets,
@@ -38,6 +44,87 @@ function adaptarResumen(response) {
         RESUELTA: response.ticketsResueltos,
         CERRADA: response.ticketsCerrados
     };
+}
+
+// Obtiene los tickets de la respuesta paginada.
+function obtenerLista(response) {
+    if (Array.isArray(response)) return response;
+    if (Array.isArray(response?.content)) return response.content;
+    if (Array.isArray(response?.data)) return response.data;
+    return [];
+}
+
+// Formatea una fecha como YYYY-MM-DD usando la fecha local.
+function obtenerClaveFecha(fecha) {
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+
+    return `${anio}-${mes}-${dia}`;
+}
+
+// Calcula el promedio de resolución de cada día de la semana actual.
+function calcularDatosSemanales(tickets) {
+    const hoy = new Date();
+    hoy.setHours(0, 0, 0, 0);
+
+    // Obtener el lunes de la semana actual.
+    const lunes = new Date(hoy);
+    const diaSemana = lunes.getDay();
+    const diferencia = diaSemana === 0 ? -6 : 1 - diaSemana;
+    lunes.setDate(lunes.getDate() + diferencia);
+
+    const dias = DIAS_SEMANA.map((dia, index) => {
+        const fecha = new Date(lunes);
+        fecha.setDate(lunes.getDate() + index);
+
+        return {
+            dia,
+            fecha: obtenerClaveFecha(fecha),
+            totalHoras: 0,
+            cantidad: 0
+        };
+    });
+
+    tickets.forEach((ticket) => {
+        if (
+            ticket.estado !== 'RESUELTA' &&
+            ticket.estado !== 'CERRADA'
+        ) {
+            return;
+        }
+
+        if (!ticket.fechaCreacion || !ticket.fechaResolucion) {
+            return;
+        }
+
+        const creacion = new Date(ticket.fechaCreacion);
+        const resolucion = new Date(ticket.fechaResolucion);
+
+        if (
+            Number.isNaN(creacion.getTime()) ||
+            Number.isNaN(resolucion.getTime()) ||
+            resolucion < creacion
+        ) {
+            return;
+        }
+
+        const claveFecha = obtenerClaveFecha(resolucion);
+        const dia = dias.find(item => item.fecha === claveFecha);
+
+        if (!dia) return;
+
+        const horas =
+            (resolucion.getTime() - creacion.getTime()) / 3600000;
+
+        dia.totalHoras += horas;
+        dia.cantidad++;
+    });
+
+    return dias.map(({ dia, totalHoras, cantidad }) => ({
+        dia,
+        horas: cantidad > 0 ? totalHoras / cantidad : 0
+    }));
 }
 
 function crearBienvenida(user) {
@@ -144,14 +231,19 @@ export default {
 
         const results = await Promise.allSettled([
             obtenerResumen({}, signal),
-            obtenerReporteAvanzado({}, signal)
+            obtenerReporteAvanzado({}, signal),
+            listarTickets({
+                page: 0,
+                size: 100,
+                sort: 'fechaCreacion,desc'
+            }, signal)
         ]);
 
         if (signal.aborted) return;
 
-        const [summaryResult, advancedResult] = results;
+        const [summaryResult, advancedResult, ticketsResult] = results;
 
-        // Procesar indicadores generales
+        // Procesar indicadores generales.
         if (summaryResult.status === 'fulfilled') {
             const resumen = adaptarResumen(summaryResult.value);
 
@@ -168,13 +260,20 @@ export default {
             mostrarError(statusContent, message);
         }
 
-        // Procesar estadísticas avanzadas
+        // Procesar estadísticas avanzadas.
         if (advancedResult.status === 'fulfilled') {
             const reporte = advancedResult.value;
 
+            const tickets = ticketsResult.status === 'fulfilled'
+                ? obtenerLista(ticketsResult.value)
+                : [];
+
+            const datosSemanales = calcularDatosSemanales(tickets);
+
             resolutionContent.replaceChildren(
                 ResolutionStatsChart({
-                    promedioHorasResolucion: reporte.promedioHorasResolucion
+                    promedioHorasResolucion: reporte.promedioHorasResolucion,
+                    datosSemanales
                 })
             );
 
