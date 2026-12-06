@@ -1,0 +1,118 @@
+.technician-chart-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+}
+
+.technician-chart-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.technician-chart-header h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.technician-chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.tech-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tech-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.tech-legend-dot.is-assigned {
+    background-color: var(--color-info);
+}
+
+.tech-legend-dot.is-resolved {
+    background-color: var(--color-success);
+}
+
+.technician-chart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.technician-chart-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.technician-chart-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+.technician-chart-name {
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.technician-chart-counts {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.technician-chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tech-bar-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--color-surface-alt);
+    overflow: hidden;
+}
+
+.tech-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+.tech-bar-fill.is-assigned {
+    background-color: var(--color-info);
+}
+
+.tech-bar-fill.is-resolved {
+    background-color: var(--color-success);
+}
+
+.technician-chart-empty {
+    margin: 0;
+    padding: 16px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
