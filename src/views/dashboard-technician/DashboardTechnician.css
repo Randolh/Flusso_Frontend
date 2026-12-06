@@ -1,0 +1,115 @@
+
+
+.technician-dashboard {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+
+
+
+.technician-dashboard .dashboard-welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.technician-dashboard .dashboard-welcome h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.technician-dashboard .dashboard-welcome p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+
+
+.technician-dashboard .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+
+
+.technician-dashboard .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    width: 100%;
+    align-items: start;
+}
+
+
+
+.technician-dashboard .dashboard-card {
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.technician-dashboard .dashboard-section-title {
+    margin: 0 0 18px;
+    color: var(--color-text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+
+
+#refreshTechnicianDashboardBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+
+
+@media (max-width: 1080px) {
+    .technician-dashboard .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .technician-dashboard .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+@media (max-width: 560px) {
+    .technician-dashboard {
+        gap: 16px;
+    }
+
+    .technician-dashboard .dashboard-welcome h2 {
+        font-size: 1.25rem;
+    }
+
+    .technician-dashboard .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .technician-dashboard .dashboard-card {
+        padding: 15px;
+    }
+
+    .technician-dashboard .dashboard-section-title {
+        margin-bottom: 14px;
+    }
+}
