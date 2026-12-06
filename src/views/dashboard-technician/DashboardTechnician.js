@@ -2,10 +2,12 @@
 import { qs, loadStyle } from '../../core/dom.js';
 import { getCurrentUser } from '../../core/auth.js';
 import { emitEvent } from '../../core/events.js';
+import { router } from '../../core/router.js';
 
 import PageContainer from '../../components/containers/PageContainer.js';
 import { EmptyState, Loader } from '../../components/ui/StateViews.js';
 
+import { fetchCurrentUser } from '../../services/authService.js';
 import { listarTickets } from '../../services/ticketService.js';
 
 import StatsCard from '../../components/dashboard/StatsCard.js';
@@ -212,7 +214,30 @@ export default {
             }
         }
 
-        refreshBtn.addEventListener('click', loadDashboard, { signal });
+        async function handleRefresh() {
+            if (signal?.aborted) return;
+            refreshBtn.disabled = true;
+
+            try {
+                const { changed } = await fetchCurrentUser();
+                if (signal?.aborted) return;
+
+                if (changed) {
+                    router.reload(true);
+                    return;
+                }
+            } catch {
+                if (signal?.aborted) return;
+            } finally {
+                if (!signal?.aborted) {
+                    refreshBtn.disabled = false;
+                }
+            }
+
+            await loadDashboard();
+        }
+
+        refreshBtn.addEventListener('click', handleRefresh, { signal });
 
         loadDashboard();
     }
