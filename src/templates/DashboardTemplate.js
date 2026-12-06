@@ -7,7 +7,7 @@ import { CONFIG } from '../config.js';
 export default {
     render(children) {
         const footerText = document.createElement('span');
-        footerText.textContent = `${CONFIG.APP_NAME} - Plantilla SPA Vanilla`;
+        footerText.textContent = `© ${new Date().getFullYear()} ${CONFIG.APP_NAME} · Gestión de Incidencias — TechNova Solutions.`;
 
         return AppLayout({
             sidebar: Sidebar({

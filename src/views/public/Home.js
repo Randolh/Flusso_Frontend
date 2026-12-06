@@ -104,8 +104,38 @@ export default {
 
         wrapper.appendChild(grid);
 
-        const footer = document.createElement('p');
-        footer.textContent = `${new Date().getFullYear()} ${CONFIG.APP_NAME} — TechNova Solutions`;
+        const footer = document.createElement('div');
+        footer.className = 'home-footer';
+
+        const copy = document.createElement('p');
+        copy.className = 'home-footer-copy';
+        copy.textContent = `© ${new Date().getFullYear()} ${CONFIG.APP_NAME}`;
+
+        const devs = document.createElement('div');
+        devs.className = 'home-footer-devs';
+
+        const devsLabel = document.createElement('span');
+        devsLabel.textContent = 'Developers:';
+        devs.appendChild(devsLabel);
+
+        const developers = [
+            { name: 'Stefanny', url: 'https://github.com/StefannyEstevezSolares' },
+            { name: 'Lesli', url: 'https://github.com/LeZuni' },
+            { name: 'Randolh', url: 'https://github.com/Randolh' }
+        ];
+
+        developers.forEach((dev) => {
+            const link = document.createElement('a');
+            link.href = dev.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'home-footer-link';
+            link.appendChild(Icon({ name: 'fa-brands fa-github', size: 14 }));
+            link.appendChild(document.createTextNode(dev.name));
+            devs.appendChild(link);
+        });
+
+        footer.append(copy, devs);
 
         return ClassicLayout({
             header,
