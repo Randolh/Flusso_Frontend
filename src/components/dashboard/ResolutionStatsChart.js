@@ -1,9 +1,11 @@
+
 import { loadStyle } from '../../core/dom.js';
 
 loadStyle(new URL('./ResolutionStatsChart.css', import.meta.url).href);
 
-
-export default function ResolutionStatsChart({ tickets = [] } = {}) {
+export default function ResolutionStatsChart({
+    promedioHorasResolucion = 0
+} = {}) {
     const container = document.createElement('section');
     container.className = 'resolution-chart';
 
@@ -22,40 +24,23 @@ export default function ResolutionStatsChart({ tickets = [] } = {}) {
     const summary = document.createElement('div');
     summary.className = 'resolution-chart-summary';
 
+    const icon = document.createElement('div');
+    icon.className = 'resolution-chart-icon';
+    icon.textContent = '◷';
+
+    const summaryContent = document.createElement('div');
+    summaryContent.className = 'resolution-chart-summary-content';
+
     const label = document.createElement('span');
     label.textContent = 'Tiempo promedio';
 
-    const validDurations = tickets
-        .filter((ticket) => ticket.fechaCreacion && ticket.fechaResolucion)
-        .map((ticket) => {
-            const created = new Date(ticket.fechaCreacion).getTime();
-            const resolved = new Date(ticket.fechaResolucion).getTime();
-
-            return resolved >= created &&
-                Number.isFinite(created) &&
-                Number.isFinite(resolved)
-                ? (resolved - created) / 3600000
-                : null;
-        })
-        .filter((hours) => hours !== null);
-
-    if (validDurations.length === 0) {
-        const empty = document.createElement('p');
-        empty.className = 'resolution-chart-empty';
-        empty.textContent = 'No hay tickets resueltos con fechas disponibles.';
-
-        container.append(header, empty);
-        return container;
-    }
-
-    const average =
-        validDurations.reduce((total, hours) => total + hours, 0) /
-        validDurations.length;
-
     const value = document.createElement('strong');
-    value.textContent = `${average.toFixed(1)} horas`;
+    value.textContent =
+        `${Number(promedioHorasResolucion).toFixed(1)} horas`;
 
-    summary.append(label, value);
+    summaryContent.append(label, value);
+    summary.append(icon, summaryContent);
+
     container.append(header, summary);
 
     return container;
