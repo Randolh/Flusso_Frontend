@@ -1,5 +1,6 @@
 
 import { loadStyle } from '../../core/dom.js';
+import { emitEvent } from '../../core/events.js';
 import {
     listarUsuarios,
     crearUsuario,
@@ -54,7 +55,6 @@ export default function UserManagement(signal) {
     headerActions.append(total, nuevoUsuarioBtn);
     header.append(headerInfo, headerActions);
 
-    const message = crearElemento('div', 'users-message-container');
     const formContainer = crearElemento('div', 'users-form-container');
     const tableWrapper = crearElemento('div', 'users-table-wrapper');
     const table = crearElemento('table', 'users-table');
@@ -76,12 +76,14 @@ export default function UserManagement(signal) {
     thead.appendChild(headerRow);
     table.append(thead, tbody);
     tableWrapper.appendChild(table);
-    container.append(header, message, formContainer, tableWrapper);
+    container.append(header, formContainer, tableWrapper);
 
     const mostrarMensaje = (texto, tipo = '') => {
-        message.replaceChildren(
-            crearElemento('p', `users-message ${tipo}`, texto)
-        );
+        const toastType = tipo.includes('error') ? 'error' : 'success';
+        emitEvent('toast:show', {
+            message: texto,
+            type: toastType
+        });
     };
 
     const crearCelda = contenido => {
