@@ -1,0 +1,23 @@
+.audit-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.audit-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 20px;
+}
+
+.audit-list-container {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (max-width: 640px) {
+    .audit-card {
+        padding: 14px;
+    }
+}
