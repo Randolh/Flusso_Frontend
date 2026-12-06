@@ -9,6 +9,7 @@ import ResolutionStatsChart from '../../components/dashboard/ResolutionStatsChar
 import TechnicianPerformance from '../../components/dashboard/TechnicianPerformance.js';
 import { adaptSummary } from '../../components/dashboard/DashboardPeriodFilter.js';
 import AnalyticsFilters from '../../components/analytics/AnalyticsFilters.js';
+import AnalyticsInsights from '../../components/analytics/AnalyticsInsights.js';
 
 import {
     obtenerResumen,
@@ -89,6 +90,7 @@ export default {
         const filtersSlot = document.createElement('div');
         filtersSlot.id = 'analyticsFiltersSlot';
 
+        const insightsSection = createSection('Indicadores de eficiencia', 'analyticsInsightsSlot', 'analytics-insights-section');
         const kpiSection = createSection('Resumen de tickets', 'analyticsKpiSlot', 'analytics-kpi-section');
         const statusSection = createSection('Distribución por estado', 'analyticsStatusSlot', 'analytics-status-section');
         const resolutionSection = createSection(
@@ -109,6 +111,7 @@ export default {
 
         wrapper.append(
             filtersSlot,
+            insightsSection,
             kpiSection,
             chartsGrid,
             technicianSection
@@ -126,12 +129,13 @@ export default {
         });
 
         const filtersSlot = qs('#analyticsFiltersSlot', container);
+        const insightsSlot = qs('#analyticsInsightsSlot', container);
         const kpiSlot = qs('#analyticsKpiSlot', container);
         const statusSlot = qs('#analyticsStatusSlot', container);
         const resolutionSlot = qs('#analyticsResolutionSlot', container);
         const technicianSlot = qs('#analyticsTechnicianSlot', container);
 
-        if (!filtersSlot || !kpiSlot || !statusSlot || !resolutionSlot || !technicianSlot) {
+        if (!filtersSlot || !insightsSlot || !kpiSlot || !statusSlot || !resolutionSlot || !technicianSlot) {
             return;
         }
 
@@ -151,6 +155,7 @@ export default {
             const reqSignal = activeController.signal;
             filters.setLoading(true);
 
+            insightsSlot.replaceChildren(Loader('Calculando indicadores...'));
             kpiSlot.replaceChildren(Loader('Consultando resumen...'));
             statusSlot.replaceChildren(Loader('Consultando distribución...'));
             resolutionSlot.replaceChildren(Loader('Consultando tiempos...'));
@@ -164,13 +169,16 @@ export default {
 
                 if (reqSignal.aborted || signal?.aborted) return;
 
+                let summaryData = null;
+                let reportData = null;
+
                 if (summaryResult.status === 'fulfilled') {
                     const rawSummary = summaryResult.value;
-                    const summary = adaptSummary(rawSummary);
+                    summaryData = adaptSummary(rawSummary);
                     filters.setRangeInfo(rawSummary.fechaInicio, rawSummary.fechaFin);
 
-                    kpiSlot.replaceChildren(createKpiGrid(summary));
-                    statusSlot.replaceChildren(TicketStatusChart({ stats: summary }));
+                    kpiSlot.replaceChildren(createKpiGrid(summaryData));
+                    statusSlot.replaceChildren(TicketStatusChart({ stats: summaryData }));
                 } else {
                     const msg = summaryResult.reason?.message || 'No fue posible consultar el resumen.';
                     renderSectionError(kpiSlot, msg);
@@ -178,31 +186,42 @@ export default {
                 }
 
                 if (advancedResult.status === 'fulfilled') {
-                    const report = advancedResult.value;
+                    reportData = advancedResult.value;
                     if (summaryResult.status !== 'fulfilled') {
-                        filters.setRangeInfo(report.fechaInicio, report.fechaFin);
+                        filters.setRangeInfo(reportData.fechaInicio, reportData.fechaFin);
                     }
 
-                    const weeklyData = Array.isArray(report.resolucionSemanal)
-                        ? report.resolucionSemanal
+                    const weeklyData = Array.isArray(reportData.resolucionSemanal)
+                        ? reportData.resolucionSemanal
                         : [];
 
                     resolutionSlot.replaceChildren(
                         ResolutionStatsChart({
-                            promedioHorasResolucion: report.promedioHorasResolucion,
+                            promedioHorasResolucion: reportData.promedioHorasResolucion,
                             datosSemanales: weeklyData
                         })
                     );
 
                     technicianSlot.replaceChildren(
                         TechnicianPerformance({
-                            ticketsPorTecnico: report.ticketsPorTecnico
+                            ticketsPorTecnico: reportData.ticketsPorTecnico
                         })
                     );
                 } else {
                     const msg = advancedResult.reason?.message || 'No fue posible consultar el reporte avanzado.';
                     renderSectionError(resolutionSlot, msg);
                     renderSectionError(technicianSlot, msg);
+                }
+
+                if (summaryData || reportData) {
+                    insightsSlot.replaceChildren(
+                        AnalyticsInsights({
+                            summary: summaryData || {},
+                            report: reportData || {}
+                        })
+                    );
+                } else {
+                    renderSectionError(insightsSlot, 'No fue posible calcular los indicadores.');
                 }
             } finally {
                 signal?.removeEventListener('abort', onParentAbort);
