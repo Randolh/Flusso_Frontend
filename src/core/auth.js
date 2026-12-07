@@ -1,13 +1,34 @@
 import { CONFIG } from '../config.js';
-import { getLocal, setLocal, removeLocal } from './storage.js';
+import {
+    getLocal,
+    setLocal,
+    removeLocal,
+    getSession,
+    setSession,
+    removeSession
+} from './storage.js';
 import { emitEvent, onEvent } from './events.js';
 
+const EXPIRED_KEY = 'session_expired';
 let sessionUser = null;
 
 export const getToken = () => getLocal(CONFIG.TOKEN_KEY);
 
 export const setToken = (token) => {
+    removeSession(EXPIRED_KEY);
     setLocal(CONFIG.TOKEN_KEY, token);
+};
+
+export const markSessionExpired = () => {
+    setSession(EXPIRED_KEY, '1');
+};
+
+export const consumeSessionExpired = () => {
+    const expired = getSession(EXPIRED_KEY) === '1';
+    if (expired) {
+        removeSession(EXPIRED_KEY);
+    }
+    return expired;
 };
 
 export const removeToken = () => {
@@ -17,13 +38,29 @@ export const removeToken = () => {
 
 export const setSessionUser = (user) => {
     if (!user) {
+        const hadUser = Boolean(sessionUser);
         sessionUser = null;
-        return;
+        return hadUser;
     }
-    sessionUser = {
+
+    const prev = sessionUser;
+    const next = {
         ...user,
-        role: (user.role || user.rol || '').toUpperCase()
+        rol: String(user.rol || '').toUpperCase()
     };
+    sessionUser = next;
+
+    const changed =
+        !prev ||
+        prev.rol !== next.rol ||
+        (prev.nombre || '') !== (next.nombre || '') ||
+        (prev.email || '') !== (next.email || '');
+
+    if (changed) {
+        emitEvent('auth:user-updated', next);
+    }
+
+    return changed;
 };
 
 /**
@@ -63,6 +100,7 @@ export const isAuthenticated = () => {
     }
 
     if (typeof payload.exp === 'number' && payload.exp * 1000 <= Date.now()) {
+        markSessionExpired();
         removeToken();
         return false;
     }
@@ -77,14 +115,14 @@ export const hasRole = (allowedRoles = []) => {
 
     const normalizedAllowed = allowedRoles.map((r) => String(r).toUpperCase());
 
-    if (Array.isArray(user.roles)) {
-        return user.roles.some((role) => normalizedAllowed.includes(String(role).toUpperCase()));
-    }
-    const userRole = String(user.role || user.rol || '').toUpperCase();
+    const userRole = String(user.rol || '').toUpperCase();
     return normalizedAllowed.includes(userRole);
 };
 
-export const logout = (redirectPath = '/') => {
+export const logout = (redirectPath = '/', { expired = false } = {}) => {
+    if (expired) {
+        markSessionExpired();
+    }
     removeToken();
     emitEvent('auth:logged-out');
     if (redirectPath) {

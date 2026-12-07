@@ -7,13 +7,15 @@ import { initToast } from './components/ui/Toast.js';
 import { CONFIG } from './config.js';
 
 const syncSessionUser = async () => {
-    if (!CONFIG.MOCK_AUTH && isAuthenticated()) {
+    if (isAuthenticated()) {
         try {
-            await fetchCurrentUser();
+            const { changed } = await fetchCurrentUser();
+            return changed;
         } catch {
             // Si el token expiró o fue rechazado (401), apiRequest gestiona el logout
         }
     }
+    return false;
 };
 
 const initApp = async () => {
@@ -29,9 +31,9 @@ const initApp = async () => {
     });
 
     await syncSessionUser();
-    router.init(routes, document.getElementById('app'));
-
-    window.addEventListener('hashchange', syncSessionUser);
+    router.init(routes, document.getElementById('app'), {
+        beforeNavigate: syncSessionUser
+    });
 };
 
 document.addEventListener('DOMContentLoaded', initApp);

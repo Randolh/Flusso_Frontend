@@ -1,0 +1,70 @@
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-abierta {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.badge-asignada {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.badge-en-proceso {
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+.badge-resuelta {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge-cerrada {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+}
+
+.badge-baja {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge-media {
+    background-color: var(--color-warning-soft);
+    color: var(--color-warning);
+}
+
+.badge-alta {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.badge-critica {
+    background-color: #7f1d1d;
+    color: #ffffff;
+}
+
+.badge-admin {
+    background-color: var(--color-primary-soft);
+    color: var(--color-primary);
+}
+
+.badge-technician {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
+
+.badge-user {
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-muted);
+}

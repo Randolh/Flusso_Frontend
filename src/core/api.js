@@ -62,10 +62,13 @@ export async function apiRequest(
             const nextQuery = currentPath !== CONFIG.LOGIN_ROUTE
                 ? `?next=${encodeURIComponent(currentPath)}`
                 : '';
-            logout(`${CONFIG.LOGIN_ROUTE}${nextQuery}`);
+            logout(`${CONFIG.LOGIN_ROUTE}${nextQuery}`, { expired: Boolean(token) });
         }
 
-        const message = data?.message || data?.error || `Error ${response.status}`;
+        const detailMsg = Array.isArray(data?.details) && data.details.length > 0
+            ? data.details.join(' | ')
+            : null;
+        const message = detailMsg || data?.message || data?.error || `Error ${response.status}`;
         const httpError = new Error(message);
         httpError.status = response.status;
         httpError.data = data;

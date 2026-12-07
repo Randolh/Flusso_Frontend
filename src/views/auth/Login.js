@@ -1,7 +1,8 @@
 import { loadStyle, qs, qsa } from '../../core/dom.js';
 import { CONFIG } from '../../config.js';
-import { isEmail, minLength } from '../../core/validators.js';
+import { isEmail, isRequired, minLength } from '../../core/validators.js';
 import { emitEvent } from '../../core/events.js';
+import { consumeSessionExpired } from '../../core/auth.js';
 import { login, register } from '../../services/authService.js';
 import { router } from '../../core/router.js';
 import PublicLayout from '../../layouts/PublicLayout.js';
@@ -51,9 +52,21 @@ export default {
         const panel = document.createElement('div');
         panel.className = 'auth-panel';
 
+        const viewport = document.createElement('div');
+        viewport.className = 'auth-forms-viewport';
+
+        const track = document.createElement('div');
+        track.className = 'auth-forms-track';
+
+        const registerForm = RegisterForm();
+        registerForm.hidden = false;
+
+        track.appendChild(LoginForm());
+        track.appendChild(registerForm);
+        viewport.appendChild(track);
+
         panel.appendChild(buildAuthTabs());
-        panel.appendChild(LoginForm());
-        panel.appendChild(RegisterForm());
+        panel.appendChild(viewport);
 
         card.appendChild(AuthHero());
         card.appendChild(panel);
@@ -67,6 +80,7 @@ export default {
         const tabs = qsa('.auth-tab', container);
         const switchBtns = qsa('[data-switch]', container);
 
+        const track = qs('.auth-forms-track', container);
         const loginForm = qs('#form-login', container);
         const loginEmail = qs('#login-email', container);
         const loginPassword = qs('#login-password', container);
@@ -76,16 +90,68 @@ export default {
         const regName = qs('#reg-name', container);
         const regEmail = qs('#reg-email', container);
         const regPassword = qs('#reg-password', container);
+        const regPasswordToggle = qs('#reg-password-toggle', container);
+        const regPasswordRules = qsa('#reg-password-rules .password-rule', container);
         const regSubmit = qs('#reg-submit', container);
+
+        const evaluatePasswordRules = (value = '') => ({
+            length: value.length >= 8 && value.length <= 72,
+            upper: /\p{Lu}/u.test(value),
+            lower: /\p{Ll}/u.test(value),
+            digit: /\d/.test(value),
+            symbol: /[^\p{L}\p{N}\s]/u.test(value)
+        });
+
+        const updatePasswordRulesUI = (value = '') => {
+            const status = evaluatePasswordRules(value);
+            regPasswordRules.forEach((item) => {
+                const met = Boolean(status[item.dataset.rule]);
+                item.classList.toggle('is-valid', met);
+                const icon = item.querySelector('i');
+                if (icon) {
+                    icon.className = met ? 'fa-solid fa-circle-check' : 'fa-regular fa-circle';
+                }
+            });
+            return status;
+        };
+
+        regPassword?.addEventListener(
+            'input',
+            () => updatePasswordRulesUI(regPassword.value),
+            { signal }
+        );
+
+        regPasswordToggle?.addEventListener(
+            'click',
+            () => {
+                const show = regPassword.type === 'password';
+                regPassword.type = show ? 'text' : 'password';
+                regPasswordToggle.setAttribute('aria-pressed', String(show));
+                regPasswordToggle.setAttribute(
+                    'aria-label',
+                    show ? 'Ocultar contraseña' : 'Mostrar contraseña'
+                );
+                const icon = regPasswordToggle.querySelector('i');
+                if (icon) {
+                    icon.className = show ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+                }
+            },
+            { signal }
+        );
 
         const showFeedback = (message, type = 'error') => {
             emitEvent('toast:show', { message, type });
         };
 
+        if (params.expired === '1' || consumeSessionExpired()) {
+            showFeedback('Tu sesión ha expirado. Inicia sesión nuevamente.', 'warning');
+        }
+
         const setMode = (mode) => {
             const isLogin = mode === 'login';
-            loginForm.hidden = !isLogin;
-            regForm.hidden = isLogin;
+            track.classList.toggle('is-register', !isLogin);
+            loginForm.inert = !isLogin;
+            regForm.inert = isLogin;
 
             tabs.forEach((tab) => {
                 const active = tab.dataset.tab === mode;
@@ -93,6 +159,8 @@ export default {
                 tab.setAttribute('aria-selected', String(active));
             });
         };
+
+        setMode('login');
 
         tabs.forEach((tab) => {
             tab.addEventListener('click', () => setMode(tab.dataset.tab), { signal });
@@ -114,8 +182,8 @@ export default {
                     showFeedback('Ingresa un correo electrónico válido.');
                     return;
                 }
-                if (!minLength(password, 4)) {
-                    showFeedback('La contraseña debe tener al menos 4 caracteres.');
+                if (!isRequired(password)) {
+                    showFeedback('Ingresa tu contraseña.');
                     return;
                 }
 
@@ -154,8 +222,13 @@ export default {
                     showFeedback('Ingresa un correo electrónico válido.');
                     return;
                 }
-                if (!minLength(password, 8)) {
-                    showFeedback('La contraseña debe tener al menos 8 caracteres.');
+                if (!minLength(password, 8) || password.length > 72) {
+                    showFeedback('La contraseña debe tener entre 8 y 72 caracteres.');
+                    return;
+                }
+                const rulesStatus = evaluatePasswordRules(password);
+                if (!rulesStatus.upper || !rulesStatus.lower || !rulesStatus.digit || !rulesStatus.symbol) {
+                    showFeedback('La contraseña debe incluir al menos una mayúscula, una minúscula, un número y un símbolo.');
                     return;
                 }
 
@@ -165,6 +238,10 @@ export default {
                 try {
                     await register({ nombre, email, password });
                     regForm.reset();
+                    updatePasswordRulesUI('');
+                    if (regPassword.type !== 'password') {
+                        regPasswordToggle?.click();
+                    }
                     loginEmail.value = email;
                     loginPassword.value = '';
                     setMode('login');

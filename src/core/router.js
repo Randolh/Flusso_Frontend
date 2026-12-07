@@ -29,10 +29,12 @@ export const router = {
     routes: [],
     root: null,
     activeLevels: [],
+    beforeNavigate: null,
 
-    init(routes, root) {
+    init(routes, root, { beforeNavigate } = {}) {
         this.routes = routes;
         this.root = root;
+        this.beforeNavigate = typeof beforeNavigate === 'function' ? beforeNavigate : null;
 
         window.addEventListener('hashchange', () => this.navigate(this.getPath(), false));
 
@@ -94,7 +96,7 @@ export const router = {
         });
     },
 
-    async navigate(path, pushState = true) {
+    async navigate(path, pushState = true, force = false) {
         if (!path) path = '/';
         if (path.startsWith('#')) path = path.slice(1);
 
@@ -121,6 +123,12 @@ export const router = {
             return;
         }
 
+        let forceRemount = Boolean(force);
+        if (matched.requiresAuth && authed && this.beforeNavigate) {
+            forceRemount = forceRemount || Boolean(await this.beforeNavigate(basePath, matched));
+            if (!isAuthenticated()) return;
+        }
+
         // Guard 2: Ruta con roles especificos
         if (matched.requiresAuth && matched.roles && !hasRole(matched.roles)) {
             this.navigate('/access-denied');
@@ -138,12 +146,14 @@ export const router = {
 
         // Encontrar cuantos niveles padre siguen siendo exactamente iguales
         let commonPrefix = 0;
-        while (
-            commonPrefix < this.activeLevels.length &&
-            commonPrefix < chain.length - 1 &&
-            this.activeLevels[commonPrefix].component === chain[commonPrefix]
-        ) {
-            commonPrefix++;
+        if (!forceRemount) {
+            while (
+                commonPrefix < this.activeLevels.length &&
+                commonPrefix < chain.length - 1 &&
+                this.activeLevels[commonPrefix].component === chain[commonPrefix]
+            ) {
+                commonPrefix++;
+            }
         }
 
         // Desmontar solo los niveles que cambiaron (de adentro hacia afuera)
@@ -197,7 +207,7 @@ export const router = {
         this.updateActiveNavLinks(basePath);
     },
 
-    reload() {
-        this.navigate(this.getPath(), false);
+    reload(force = false) {
+        return this.navigate(this.getPath(), false, force);
     }
 };

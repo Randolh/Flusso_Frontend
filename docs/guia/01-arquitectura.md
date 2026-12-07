@@ -23,7 +23,6 @@ No necesita compilacion, Webpack, Vite ni Node.js: basta con servir los archivos
 - **`TOKEN_KEY`**: Llave donde se guarda el JWT.
 - **`DEFAULT_AUTH_ROUTE`**: Ruta por defecto tras iniciar sesion (`/dashboard`).
 - **`LOGIN_ROUTE`**: Ruta del login (`/login`).
-- **`MOCK_AUTH`**: Solo puede activarse en entorno local (`localhost`, `127.0.0.1`, `0.0.0.0`); en produccion siempre queda desactivado. Cambialo a `false` cuando conectes tu API real y elimina `createMockJwt` de `authService.js` antes de desplegar.
 - **`ENABLE_TOAST`**: Desactivado por defecto (`false`).
 
 ## Estructura de carpetas

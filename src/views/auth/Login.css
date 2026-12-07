@@ -18,7 +18,8 @@
 .auth-split-card {
     width: 100%;
     max-width: 960px;
-    min-height: 580px;
+    min-height: 605px;
+    height: auto;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
@@ -149,10 +150,39 @@
     color: var(--color-text-muted);
 }
 
+.auth-forms-viewport {
+    overflow: hidden;
+    width: calc(100% + 8px);
+    margin: 0 -4px;
+}
+
+.auth-forms-track {
+    display: flex;
+    width: 200%;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auth-forms-track.is-register {
+    transform: translateX(-50%);
+}
+
 .auth-form {
     display: flex;
     flex-direction: column;
     gap: 16px;
+}
+
+.auth-forms-track .auth-form {
+    width: 50%;
+    flex-shrink: 0;
+    padding: 0 4px;
+    opacity: 1;
+    transition: opacity 0.25s ease;
+}
+
+.auth-forms-track.is-register #form-login,
+.auth-forms-track:not(.is-register) #form-register {
+    opacity: 0;
 }
 
 .auth-form[hidden] {
@@ -197,6 +227,57 @@
     color: var(--color-text-muted);
 }
 
+.auth-password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.auth-password-wrap .form-control {
+    padding-right: 40px;
+}
+
+.auth-password-toggle {
+    position: absolute;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s ease;
+}
+
+.auth-password-toggle:hover {
+    color: var(--color-text);
+}
+
+.password-rules {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+    margin-top: 4px;
+    padding: 0;
+}
+
+.password-rule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--color-text-muted);
+    transition: color 0.15s ease;
+}
+
+.password-rule.is-valid {
+    color: var(--color-success);
+}
+
 .auth-submit {
     width: 100%;
     padding: 11px 16px;
@@ -227,7 +308,9 @@
 
     .auth-split-card {
         grid-template-columns: 1fr;
-        min-height: auto;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
         border-radius: var(--radius-md);
     }
 
