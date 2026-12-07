@@ -20,7 +20,7 @@ export const CONFIG = {
     APP_NAME: 'Flusso',
     API_BASE_URL: isLocal
         ? `http://${hostname}:8080/api`
-        : 'https://api.tudominio.com/api',
+        : 'https://flusso-backend-k8lc.onrender.com/api',
     STORAGE_PREFIX: 'flusso_',
     TOKEN_KEY: 'auth_token',
     DEFAULT_AUTH_ROUTE: '/dashboard',
