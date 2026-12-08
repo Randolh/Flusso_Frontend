@@ -36,6 +36,7 @@ export default function TicketTable({
         { label: 'Categoría', cls: 'col-category' },
         { label: 'Prioridad', cls: 'col-priority' },
         { label: 'Estado', cls: 'col-status' },
+        { label: 'SLA', cls: 'col-sla' },
         { label: 'Creación', cls: 'col-date' },
         { label: 'Acciones', cls: 'col-actions' }
     );
@@ -96,6 +97,19 @@ export default function TicketTable({
         statusCell.className = 'col-status';
         statusCell.appendChild(Badge({ text: ticket.estado }));
         tr.appendChild(statusCell);
+
+        const slaCell = document.createElement('td');
+        slaCell.className = 'col-sla';
+        if (!ticket.fechaLimiteResolucion) {
+            slaCell.textContent = '—';
+        } else if (ticket.slaVencido) {
+            slaCell.appendChild(Badge({ text: 'Vencido', variant: 'SLA_VENCIDO' }));
+        } else if (ticket.estado === 'RESUELTA' || ticket.estado === 'CERRADA') {
+            slaCell.appendChild(Badge({ text: 'Cumplido', variant: 'SLA_CONGELADO' }));
+        } else {
+            slaCell.appendChild(Badge({ text: 'En tiempo', variant: 'SLA_VIGENTE' }));
+        }
+        tr.appendChild(slaCell);
 
         const dateCell = document.createElement('td');
         dateCell.className = 'col-date';

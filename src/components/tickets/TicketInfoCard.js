@@ -68,6 +68,12 @@ export default function TicketInfoCard({ ticket } = {}) {
         datesBox.appendChild(resolvedLine);
     }
 
+    if (ticket.fechaLimiteResolucion) {
+        const slaLine = document.createElement('span');
+        slaLine.textContent = `Límite SLA: ${formatDateTime(ticket.fechaLimiteResolucion)}`;
+        datesBox.appendChild(slaLine);
+    }
+
     list.appendChild(createInfoRow('Fechas', datesBox));
 
     card.appendChild(header);
