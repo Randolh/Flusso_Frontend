@@ -6,12 +6,14 @@ import {
     obtenerTicket,
     cambiarEstadoTicket,
     listarComentariosTicket,
-    listarHistorialTicket
+    listarHistorialTicket,
+    obtenerEstadoSlaTicket
 } from '../../services/ticketService.js';
 import Link from '../../components/ui/Link.js';
 import Tabs from '../../components/ui/Tabs.js';
 import { Loader, ErrorState } from '../../components/ui/StateViews.js';
 import TicketDetailHeader from '../../components/tickets/TicketDetailHeader.js';
+import TicketSlaCard from '../../components/tickets/TicketSlaCard.js';
 import TicketInfoCard from '../../components/tickets/TicketInfoCard.js';
 import TicketHistoryTimeline from '../../components/tickets/TicketHistoryTimeline.js';
 import TicketCommentsPanel from '../../components/tickets/TicketCommentsPanel.js';
@@ -107,7 +109,7 @@ export default {
             }
         };
 
-        const renderDetail = (ticket, history, comments) => {
+        const renderDetail = (ticket, history, comments, slaStatus) => {
             slot.replaceChildren();
 
             slot.appendChild(
@@ -119,6 +121,8 @@ export default {
                     onChangeStatus: handleChangeStatus
                 })
             );
+
+            slot.appendChild(TicketSlaCard({ ticket, slaStatus }));
 
             const grid = document.createElement('section');
             grid.className = 'detail-grid';
@@ -196,14 +200,15 @@ export default {
 
             try {
                 const reqSignal = activeRequestController.signal;
-                const [ticket, history, comments] = await Promise.all([
+                const [ticket, history, comments, slaStatus] = await Promise.all([
                     obtenerTicket(ticketId, reqSignal),
                     listarHistorialTicket(ticketId, reqSignal),
-                    listarComentariosTicket(ticketId, reqSignal)
+                    listarComentariosTicket(ticketId, reqSignal),
+                    obtenerEstadoSlaTicket(ticketId, reqSignal).catch(() => null)
                 ]);
 
                 if (signal.aborted) return;
-                renderDetail(ticket, history, comments);
+                renderDetail(ticket, history, comments, slaStatus);
             } catch (err) {
                 if (err.name === 'AbortError' || signal.aborted) return;
                 slot.replaceChildren(
