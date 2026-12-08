@@ -50,3 +50,11 @@ export function crearComentarioTicket(id, contenido) {
 export function listarHistorialTicket(id, signal) {
     return apiRequest(`/tickets/${id}/history`, { signal });
 }
+
+export function listarTicketsVencidos(signal) {
+    return apiRequest('/tickets/vencidos', { signal });
+}
+
+export function obtenerEstadoSlaTicket(id, signal) {
+    return apiRequest(`/tickets/${id}/sla-status`, { signal });
+}
