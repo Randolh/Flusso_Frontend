@@ -1,0 +1,97 @@
+.ticket-sla-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 20px;
+}
+
+.sla-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.sla-card-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--color-text);
+}
+
+.sla-card-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.sla-badge-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sla-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.sla-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+}
+
+.sla-metric-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.sla-metric-value {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.sla-metric-value.is-danger {
+    color: var(--color-danger);
+}
+
+.sla-progress-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--color-surface-alt);
+    overflow: hidden;
+}
+
+.sla-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+.sla-progress-fill.is-ok {
+    background-color: var(--color-success);
+}
+
+.sla-progress-fill.is-warning {
+    background-color: var(--color-warning);
+}
+
+.sla-progress-fill.is-danger {
+    background-color: var(--color-danger);
+}
+
+@media (max-width: 720px) {
+    .sla-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}
