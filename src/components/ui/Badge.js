@@ -14,7 +14,10 @@ const VARIANT_MAP = {
     CRITICA: 'badge-critica',
     ADMIN: 'badge-admin',
     TECHNICIAN: 'badge-technician',
-    USER: 'badge-user'
+    USER: 'badge-user',
+    SLA_VENCIDO: 'badge-sla-vencido',
+    SLA_VIGENTE: 'badge-sla-vigente',
+    SLA_CONGELADO: 'badge-sla-congelado'
 };
 
 export default function Badge({ text = '', variant = '' } = {}) {

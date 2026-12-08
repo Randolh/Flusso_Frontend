@@ -68,3 +68,18 @@
     background-color: var(--color-surface-alt);
     color: var(--color-text-muted);
 }
+
+.badge-sla-vencido {
+    background-color: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.badge-sla-vigente {
+    background-color: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge-sla-congelado {
+    background-color: var(--color-info-soft);
+    color: var(--color-info);
+}
